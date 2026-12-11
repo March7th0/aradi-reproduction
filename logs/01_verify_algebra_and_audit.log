@@ -1,4 +1,4 @@
-========================================================================
+﻿========================================================================
   NSA ARADI Structural Algebra, LATINCRYPT 2025 Audit & Mitigation Check
 ========================================================================
 
@@ -26,7 +26,7 @@
   - [PASS] Confirmed: max coverage is 24/32 columns; 1 single-diff 20-CP batch cannot recover K^(5).
 
 [4/4] 6-Round 48-CP Analytical Certificate, Offset Check & Zero-Cost L_3' Fix
-  - Analytical certificate derived in 3.42 ms (0 key samples): 198 universal equations (99 row x + 99 row z)
+  - Analytical certificate derived in 3.80 ms (0 key samples): 198 universal equations (99 row x + 99 row z)
   - Per-island zero-sum dimensions: [16, 12, 10, 12, 18, 0, 16, 15] (sum = 99 per quadratic row)
   - Empirical verification: 0 violations / 9900 checks (256-bit master keys), 0 violations / 9900 checks (independent 640-bit round keys)
   - Round-offset sensitivity (per-word [w, x, y, z] annihilators on 48-CP cube): r0=0: [0, 99, 0, 99] (total=198), r0=1: [0, 8, 0, 8] (total=16), r0=2: [0, 0, 0, 0] (total=0), r0=3: [0, 0, 0, 0] (total=0)

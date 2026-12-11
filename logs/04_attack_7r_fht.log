@@ -1,16 +1,16 @@
-========================================================================
+﻿========================================================================
   7-Round ARADI Practical Full 256-Bit Master-Key Recovery (3,072 CP)
 ========================================================================
 
-[Setup] Precomputed 12-bit FHT partial-sum kernel in 457.33 ms
+[Setup] Precomputed 12-bit FHT partial-sum kernel in 436.56 ms
   - Shifts          : [0, 4, 8, 1, 5, 9] (6 x 512 = 3,072 CP = 2^11.58 CP)
   - Prior 7R SOTA   : 2^32 pairs (2^33 CP) & 2^70..2^72 ND evals (LATINCRYPT 2025)
 
-  [Trial 1/2] 3,072 CP | K^(7)_cands=1 | time=4.38s | 256-bit_MK_match=True (41dd0cc2 c23775e2 50ae92e0 37549fa7 ...)
-  [Trial 2/2] 3,072 CP | K^(7)_cands=1 | time=4.37s | 256-bit_MK_match=True (d036c76d 5fb51041 0593306a f0a94e7e ...)
+  [Trial 1/2] 3,072 CP | K^(7)_cands=1 | time=4.70s | 256-bit_MK_match=True (41dd0cc2 c23775e2 50ae92e0 37549fa7 ...)
+  [Trial 2/2] 3,072 CP | K^(7)_cands=1 | time=5.02s | 256-bit_MK_match=True (d036c76d 5fb51041 0593306a f0a94e7e ...)
 
 [Summary] 7-Round ARADI (3,072 CP) Master-Key Recovery:
   - Exact 256-bit master-key recovery : 2/2 (100.0%)
-  - Single-core wall time (Python)    : median=4.38 s, mean=4.38 s
+  - Single-core wall time (Python)    : median=4.86 s, mean=4.86 s
   [PASS] All 7-round ARADI trials recovered and verified the exact 256-bit master key.
 

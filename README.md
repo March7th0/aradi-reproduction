@@ -1,6 +1,8 @@
 # aradi-reproduction · ARADI 公开 artifact 的独立复现
 
-独立复现 MiniMax 官方开源仓库 `MiniMax-AI/Research` 中 `Cryptography/ARADI` 公开 artifact 的密码分析结果：**5 / 6 / 7 轮 ARADI 的 256-bit 主密钥恢复全部成功**；8 轮与 9 轮的 C99 攻击因本机无 C 编译器未运行，本仓库对这两项不作任何声称。
+独立复现 MiniMax 官方开源仓库 `MiniMax-AI/Research` 中 `Cryptography/ARADI` 公开 artifact 的密码分析结果：
+**5 / 6 / 7 / 8 轮 ARADI 的 256-bit 主密钥恢复全部成功（2/2、2/2、2/2、10/10），9 轮联合 WHT 内核验证 20/20 通过**。
+8 轮与 9 轮的 C99 攻击本次已在本机编译并运行。
 
 > Independent reproduction of the publicly released ARADI cryptanalysis artifacts. Everything runs locally, on public materials only. No new attack is claimed here.
 
@@ -23,16 +25,21 @@
 | Python | 3.13.5 |
 | numpy | 2.4.2 |
 | 并行 | 单核（`OMP_NUM_THREADS` / `OPENBLAS_NUM_THREADS` / `MKL_NUM_THREADS` 均为 1） |
-| C 编译器 | **无**（gcc / cc 均不存在），8 轮与 9 轮 C99 攻击未运行 |
+| C 编译器 | `zig cc` 0.17.1（`pip install ziglang`，clang 后端 + mingw-w64 libc）；编译选项原样使用上游 `run.sh` 的 `-std=c99 -O3 -Wall -Wextra -march=native` |
+| Windows 兼容头 | `scripts/aradi_win_shim.h`（仅 8 轮需要，理由见 §5.3） |
 | 随机种子 | `20260409`，与上游 `run.sh` 默认一致 |
 
 ## 3. 复现方式
 
 ```powershell
-pwsh -File scripts/reproduce.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\reproduce.ps1
 ```
 
-脚本会稀疏克隆官方仓库到 `Research/`（只取 `Cryptography/ARADI`），依次运行 5 个 Python 入口，把原始输出写入 `logs/`。
+（PowerShell 7 下 `pwsh -File scripts/reproduce.ps1` 同样可用；本机实测用的是 Windows PowerShell 5.1。）
+
+脚本会稀疏克隆官方仓库到 `Research/`（只取 `Cryptography/ARADI`），依次运行 5 个 Python 入口与 2 个 C99 入口
+（自动探测 `gcc` / `cc` / `clang` / `python -m ziglang cc`，并自动判断是否需要 Windows 兼容头），
+把原始输出写入 `logs/`。
 
 Linux / macOS 可直接用上游官方入口：`cd Research/Cryptography/ARADI/artifacts && bash run.sh --demo`
 
@@ -46,9 +53,9 @@ Linux / macOS 可直接用上游官方入口：`cd Research/Cryptography/ARADI/a
 | 5 轮 | 6 CP | 128-bit K^(5) | 25/25（100%），严格唯一解 19/25 | 100% | 复现 |
 | 5 轮 | 4 CP | 256-bit 主密钥 | 2/2（100%），0.07–0.09 s/次 | 约 16.0 s（SAT 路径） | 结果一致，求解路径不同 |
 | 6 轮 | 48 CP | 256-bit 主密钥 | 2/2（100%），0.10 s/次，数据量较 2025/1227 少 32 倍 | 约 2.4 s | 复现 |
-| 7 轮 | 3,072 CP | 256-bit 主密钥 | 2/2（100%），4.37–4.38 s/次 | 约 3.5 s | 复现 |
-| 8 轮 | 90,112 CP | 256-bit 主密钥 | 未运行（无 C 编译器） | 约 6.0 s | 未验证 |
-| 9 轮 | 2^22.32 CP | 联合 WHT 内核 | 未运行（无 C 编译器） | — | 未验证 |
+| 7 轮 | 3,072 CP | 256-bit 主密钥 | 2/2（100%），4.70–5.02 s/次（中位 4.86 s） | 约 3.5 s | 复现 |
+| 8 轮 | 90,112 CP | 256-bit 主密钥 | **10/10（100%）**，在线求解均值 3.318 s（单核） | 10/10，均值 5.670 s（`run_full.log`） | 复现 |
+| 9 轮 | 2^22.32 CP | 联合 WHT 内核 + 跨 shift 主密钥闭合 | **20/20（100%）**，均值 0.54 s | 20/20，均值 0.88 s（`attack_9r_20trials.log`） | 复现（内核级，见 §5.4） |
 
 同时复现的代数层结论（`logs/01`、`logs/05`）：
 
@@ -60,20 +67,23 @@ Linux / macOS 可直接用上游官方入口：`cd Research/Cryptography/ARADI/a
 ## 5. 与上游声称值的差异（诚实说明）
 
 1. **5 轮 4-CP 的求解路径不同**：上游用 `pycryptosat` 做 SAT 求解（官方声称约 16.0 s）；本机未安装 pycryptosat，脚本自动改走「4 层子空间 + 256 条密钥调度方程直接验证」的等价路径，耗时 0.07–0.09 s。恢复出的 256-bit 主密钥与真值完全一致，但求解路径不同，因此不计为对 SAT 路径的复现。
-2. **8 轮与 9 轮未验证**：本机没有 C 编译器，这两项根本没有运行，本仓库不对其结果作任何声称。
-3. **耗时不可直接横向比较**：6 轮上游称约 2.4 s、本次 0.10 s，7 轮上游称约 3.5 s、本次 4.38 s。差异来自硬件、numpy 版本与编译选项（上游固定单线程并关闭 BLAS 多线程），不代表结果更好或更差。
+2. **8 轮与 9 轮本次已运行**：此前本机没有 C 编译器，这两项未运行；本次安装 `ziglang` 后按上游编译选项编译运行，结果如 §4。
+3. **8 轮在 Windows 上需要一行兼容头**：上游 `attack_8r_mitm.c` 顶部自带 `#define _POSIX_C_SOURCE 200809L`，并在 `alloc64()` 里先试 `posix_memalign()`、失败则回退 `malloc()`。Linux/glibc 会因此声明 `posix_memalign`；本机的 mingw-w64 libc 既不声明也不导出该符号（`lld-link: undefined symbol`）。为保持上游源码逐字节不变，`scripts/aradi_win_shim.h` 通过 `-include` 在源文件第一行之前把该调用重定向到失败分支，使代码走它自带的 `malloc` 回退。**唯一行为差异是堆块不再 64 字节对齐**；上游 artifacts/README.md 明确说明实现不含任何架构相关的 SIMD intrinsics，对齐只是性能提示。9 轮源码不使用 `posix_memalign`，按上游选项直接编译通过，无需兼容头。
+4. **9 轮是内核级验证，不是完整攻击**：上游日志自身写明「Oracle prefix: top 36 of 36 kappa bits supplied」，即外层 κ 搜索由 oracle 前缀给定、并未执行 2^36 的 κ 穷举；artifact 验证的是内层 2^16 候选的 (γ, g) 联合 WHT 内核、跨 shift γ 传播与 `KS^-1(K^(8), K^(9), 8)` 主密钥闭合。本仓库据此只声称「9 轮内层内核与主密钥闭合验证通过」，不声称完成 9 轮全密钥恢复（完整攻击的 T = 2^54.77 butterflies 本机无法运行）。
+5. **耗时不可直接横向比较**：6 轮上游称约 2.4 s、本次 0.10 s；7 轮上游称约 3.5 s、本次中位 4.86 s；8 轮上游 `run_full.log` 均值 5.670 s、本次 3.318 s；9 轮上游 `attack_9r_20trials.log` 均值 0.88 s、本次 0.54 s。差异来自硬件、numpy 版本与编译选项，不代表结果更好或更差。
 
 ## 6. 目录结构
 
 ```
-logs/                              本次运行的原始输出（01–05）
+logs/                              本次运行的原始输出（01–07）
 upstream-logs/                     上游 artifacts 自带参考日志（Apache-2.0，出处 MiniMax-AI/Research）
-vendor/minimax-research-aradi/     上游 Python 实现与 LICENSE 的原样副本（Apache-2.0）
+vendor/minimax-research-aradi/     上游 Python + C99 实现与 LICENSE 的原样副本（Apache-2.0）
 scripts/reproduce.ps1              一键复现脚本（本仓库自有，MIT）
+scripts/aradi_win_shim.h           Windows 编译兼容头（本仓库自有，MIT）
 ```
 
 ## 7. 合规与边界
 
 - 全程在本地自建环境完成，只使用公开论文与官方开源 artifact；不针对任何未授权目标，不做网络扫描、探测或攻击。
 - 不主张任何攻击的新颖性或所有权；成果归属原论文与 artifact 作者。
-- 上游材料遵循其许可（MiniMax 自撰材料：Apache License 2.0，见 `vendor/minimax-research-aradi/LICENSE`）；本仓库自有内容（README、脚本、日志说明）采用 MIT，见 `LICENSE`。
+- 上游材料遵循其许可（MiniMax 自撰材料：Apache License 2.0，见 `vendor/minimax-research-aradi/LICENSE`）；本仓库自有内容（README、脚本、兼容头、日志说明）采用 MIT，见 `LICENSE`。

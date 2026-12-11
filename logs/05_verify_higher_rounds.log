@@ -1,4 +1,4 @@
-=== Higher-Round ARADI Algebraic & Complexity Audit (Single-Core) ===
+﻿=== Higher-Round ARADI Algebraic & Complexity Audit (Single-Core) ===
 [1/5] 16-bit L_3-island Super-S-Box Psi_G exact ANF spectrum:
       hist = {0: 1, 3: 3, 5: 28, 6: 224, 8: 65280} (min deg = 3, key-independent) [PASS]
 [2/5] Composite linear-layer canceling-mask census (1364 products, k=1..5):
@@ -14,4 +14,4 @@
       12R (8R ZeroSum d=124, m=7): D=2^126.81, T=2^149.88, M=2^123.49b  (rho=256, beats Sec 3.5 T=2^151.8, M=2^123.5b)
       12R (8R ZeroSum d=124, m=6): D=2^126.58, T=2^148.62, M=2^153.81b  (beats Sec 3.5 in both D & T!)
       13R depth-5 barrier        : min K = 66 => single run >= 2^264 > 2^255 (2025/1552) [PASS]
-[PASS] All higher-round algebraic theorems and 9R-12R complexity bounds verified in 1.85s (1 core).
+[PASS] All higher-round algebraic theorems and 9R-12R complexity bounds verified in 1.77s (1 core).

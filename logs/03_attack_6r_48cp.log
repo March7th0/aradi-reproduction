@@ -1,22 +1,22 @@
-========================================================================
+﻿========================================================================
   6-Round ARADI 48-CP Full 256-Bit Master-Key Recovery (Zero-Sampling)
 ========================================================================
 
-[Setup] Analytical Orthogonal Island Collapse certificate built in 3.93 ms (0 key samples):
+[Setup] Analytical Orthogonal Island Collapse certificate built in 3.86 ms (0 key samples):
   - Cube directions : [(2, 15), (2, 17), (2, 22), (2, 25), (2, 30), (3, 30)] (48-point prefix, 32x less data than 1,536-CP FHT)
   - Universal eqs   : 198 (99 row x + 99 row z; island dims [16, 12, 10, 12, 18, 0, 16, 15])
   - Cascade pairs   : 128 deterministic single-column pairs inside 0..47
 
   [Note] pycryptosat not installed; verifying 198 Layer-1 one-hot XOR equations on K^(6) and running live Layer-2 8-island MITM + Layer-3 subcube peel + KS^-1.
 
-  [Trial 1/2] 48 CP | K^(6)=0.00s, K^(5)_MITM=54.86ms, K^(4)_subcube=43.40ms, total=0.10s | 256-bit_MK_match=True (69c5620a d6672226 492fa53e eac2e722 ...)
-  [Trial 2/2] 48 CP | K^(6)=0.00s, K^(5)_MITM=51.71ms, K^(4)_subcube=41.77ms, total=0.10s | 256-bit_MK_match=True (4d57e801 a7e7be79 62d55dad dcb85091 ...)
+  [Trial 1/2] 48 CP | K^(6)=0.00s, K^(5)_MITM=57.40ms, K^(4)_subcube=39.45ms, total=0.10s | 256-bit_MK_match=True (69c5620a d6672226 492fa53e eac2e722 ...)
+  [Trial 2/2] 48 CP | K^(6)=0.00s, K^(5)_MITM=52.11ms, K^(4)_subcube=41.97ms, total=0.10s | 256-bit_MK_match=True (4d57e801 a7e7be79 62d55dad dcb85091 ...)
 
 [Summary] 6-Round ARADI 48-CP Master-Key Recovery:
   - Exact 256-bit master-key recovery : 2/2 (100.0%)
   - Data complexity                   : 48 CP (vs 1,536 CP in 2025/1227 -> 32.0x reduction)
   - K^(6) SAT solve time              : median=0.00 s, mean=0.00 s
-  - K^(5) 8-island MITM cascade       : median=53.28 ms
-  - K^(4) 16-pt subcube + 2r cascade  : median=42.58 ms
+  - K^(5) 8-island MITM cascade       : median=54.75 ms
+  - K^(4) 16-pt subcube + 2r cascade  : median=40.71 ms
   - End-to-end wall time / trial      : median=0.10 s, mean=0.10 s
   [PASS] All 6-round 48-CP trials recovered and verified the exact 256-bit master key.

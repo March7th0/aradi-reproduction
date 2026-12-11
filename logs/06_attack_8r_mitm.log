@@ -1,0 +1,16 @@
+﻿========================================================================
+  8-Round ARADI Practical Full 256-Bit Master-Key Recovery (90,112 CP)
+========================================================================
+
+  [Trial 1/10] 90,112 CP | Online solve = 1.477 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (2720af98 1d3808c7 ...)
+  [Trial 2/10] 90,112 CP | Online solve = 1.467 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (1811535f 446c4639 ...)
+  [Trial 3/10] 90,112 CP | Online solve = 4.628 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (75a3b642 f43121ae ...)
+  [Trial 4/10] 90,112 CP | Online solve = 4.796 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (3b0f2064 4ef5a724 ...)
+  [Trial 5/10] 90,112 CP | Online solve = 6.239 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (c3194f00 1010bd9e ...)
+  [Trial 6/10] 90,112 CP | Online solve = 1.544 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (bdd931f5 577c5ed6 ...)
+  [Trial 7/10] 90,112 CP | Online solve = 0.868 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (9b0adced 6b3e5214 ...)
+  [Trial 8/10] 90,112 CP | Online solve = 2.978 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (0cfe60cd 35fe0f4c ...)
+  [Trial 9/10] 90,112 CP | Online solve = 3.676 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (faf57b86 3cccb0f1 ...)
+  [Trial 10/10] 90,112 CP | Online solve = 5.504 s | K8_ok=1 K7_ok=1 K6_ok=1 | 256-bit_MK_match=TRUE (cc2abbde 9835d929 ...)
+
+[SUMMARY] 8-Round ARADI Full 256-Bit Master-Key Recovery: 10/10 (100%), mean online time = 3.318 s (1 core)!
