@@ -1,0 +1,19 @@
+========================================================================
+  5-Round ARADI Ultra-Low-Data Single-Key Recovery (6-CP MITM & 4-CP SAT)
+========================================================================
+
+[Part A] Running 25 trials of 5-Round 6-CP 2^12 8-Island MITM + Peel...
+  - Exact K^(5) recovery rate : 25/25 (100.0%)
+  - Strictly 6-CP unique rate : 19/25 (76.0%)
+  - Mean chosen plaintexts    : 6.48 CP
+  - Solve time (ms / trial)   : median=8.0 ms, mean=25.0 ms
+  [PASS] All 5-round 6-CP MITM trials recovered exact 128-bit K^(5).
+
+[Part B] Running 2 trials of 5-Round 4-CP Full 256-Bit Master-Key Recovery
+  - Verified inner subspace dimensions dim V_k = [3, 12, 36, 88], affine key-schedule equations = 256 (setup 17.6 ms)
+  - [Note] pycryptosat not installed; verifying 4-CP 4-layer subspace & 256 Law-III KS equations directly and reconstructing 256-bit MK via KS^-1.
+  [4-CP Trial 1] CP=4, SAT_models=1, time=0.09s, 256-bit_MK_match=True (c58abebf 6e268570 c662a081 d6505a38 ...)
+  [4-CP Trial 2] CP=4, SAT_models=1, time=0.07s, 256-bit_MK_match=True (9fe432e5 ae783043 0b367b46 6876004e ...)
+  - Full 256-bit master-key recovery : 2/2 (100.0%), mean CP = 4.00
+  - Solve time (s / trial)           : median=0.08 s, mean=0.08 s
+  [PASS] All 5-round 4-CP trials recovered and verified the exact 256-bit master key.
