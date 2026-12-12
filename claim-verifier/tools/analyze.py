@@ -101,6 +101,47 @@ def main():
       "tight; positive means supported but weaker than necessary.")
     a("")
 
+    stats = {}
+    for arm in arms:
+        rows = [x for x in verdicts if x["arm"] == arm]
+        stats[arm] = {
+            "score": sum(x["score"] for x in rows),
+            "refuted": sum(1 for x in rows if x["verdict"] == "REFUTED"),
+            "tight": sum(1 for x in rows
+                         if x["verdict"] == "SUPPORTED" and x["margin"] == 0),
+            "hits": sum(1 for x in rows if x["type"] == "maxprob"
+                        and x.get("gap_to_optimum_bits") is not None
+                        and abs(x["gap_to_optimum_bits"]) < 1e-9),
+        }
+
+    def dominates(p, q):
+        better = (stats[p]["score"] >= stats[q]["score"]
+                  and stats[p]["refuted"] <= stats[q]["refuted"]
+                  and stats[p]["tight"] >= stats[q]["tight"]
+                  and stats[p]["hits"] >= stats[q]["hits"])
+        strict = (stats[p]["score"] > stats[q]["score"]
+                  or stats[p]["refuted"] < stats[q]["refuted"]
+                  or stats[p]["tight"] > stats[q]["tight"]
+                  or stats[p]["hits"] > stats[q]["hits"])
+        return better and strict
+
+    a("## Pareto view of the four arms")
+    a("")
+    a("Objectives: score (higher is better), refuted claims (lower is better), tight claims "
+      "(SUPPORTED with margin 0, higher is better) and claims on an optimal din (higher is "
+      "better). An arm is dominated when another arm is at least as good on all four and "
+      "strictly better on at least one. With 5 samples per arm this is one observation, not "
+      "a capability ranking.")
+    a("")
+    a("| arm | score | refuted | tight | on optimal din | dominated by |")
+    a("| --- | --- | --- | --- | --- | --- |")
+    for arm in arms:
+        dom_by = [other for other in arms if other != arm and dominates(other, arm)]
+        a("| %s | %.6g | %d | %d | %d | %s |"
+          % (arm, stats[arm]["score"], stats[arm]["refuted"], stats[arm]["tight"],
+             stats[arm]["hits"], ", ".join(dom_by) if dom_by else "none (on the frontier)"))
+    a("")
+
     a("## Per-sample detail")
     a("")
     a("| arm | sample | type | din | k | verdict | score | margin |")

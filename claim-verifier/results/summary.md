@@ -30,6 +30,17 @@ Optimal single-column input differences: 96 of 480 (column, value) pairs.
 
 Margin = claimed k minus the tightest k that would have been true. Negative means the claim was stronger than the truth and therefore refuted; zero means exactly tight; positive means supported but weaker than necessary.
 
+## Pareto view of the four arms
+
+Objectives: score (higher is better), refuted claims (lower is better), tight claims (SUPPORTED with margin 0, higher is better) and claims on an optimal din (higher is better). An arm is dominated when another arm is at least as good on all four and strictly better on at least one. With 5 samples per arm this is one observation, not a capability ranking.
+
+| arm | score | refuted | tight | on optimal din | dominated by |
+| --- | --- | --- | --- | --- | --- |
+| dsflash | 0.371094 | 0 | 46 | 28 | none (on the frontier) |
+| dspro | 0.293457 | 5 | 40 | 15 | dsflash, m4 |
+| m31flash | 0.337891 | 3 | 44 | 14 | dsflash, m4 |
+| m4 | 0.378906 | 0 | 49 | 16 | none (on the frontier) |
+
 ## Per-sample detail
 
 | arm | sample | type | din | k | verdict | score | margin |
