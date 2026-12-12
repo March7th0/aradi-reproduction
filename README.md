@@ -17,7 +17,7 @@
 
 本仓库**不含任何新攻击**，只记录一次对公开材料的独立复现与验证过程。
 
-在此之上还有一个独立子项目 `claim-verifier/`：把「模型提出的 ARADI 差分声明」变成可精确判定的二值结果，并给出 2 轮 ARADI 在「输入差分至多 2 个活跃列」范围内的认证最优差分（5/512 = 2^-6.6781）。四个模型臂在同一份提示词下共提 200 条声明，192 条被证实、8 条被驳回、0 条无法判定。详见 §8 与 `claim-verifier/README.md`。
+在此之上还有一个独立子项目 `claim-verifier/`：把「模型提出的 ARADI 差分声明」变成可精确判定的二值结果，并给出 2 轮 ARADI 在「输入差分至多 2 个活跃列」范围内的认证最优差分（5/512 = 2^-6.6781）。四个模型臂在同一份提示词下各采 20 个样本、共 800 条声明（798 条有效），754 条被证实、44 条被驳回、0 条无法判定。详见 §8 与 `claim-verifier/README.md`。
 
 ## 2. 运行环境
 
@@ -97,5 +97,5 @@ claim-verifier/                    ARADI 差分声明可验证评测（精确引
 
 - 精确引擎（不是采样）计算 2 轮 ARADI 的密钥平均差分概率；R ≤ 2 可证精确，R = 3 只是独立轮密钥模型。
 - 认证最优：单列输入差分 5/512 = 2^-6.6781，并证明它在「至多 2 个活跃列」范围内全局最优（双列自身只给出区间 [2^-6.83, 2^-6.7146]）。
-- 四个模型臂（deepseek-flash / deepseek-v4-pro / MiniMax-M3.1-Flash / MiniMax-M4）在同一份提示词下各采样 5 次、共 200 条声明，逐条判定：192 条被证实、8 条被驳回、0 条无法判定。
-- 详见 `claim-verifier/README.md` 与 `claim-verifier/results/summary.md`。
+- 四个模型臂（deepseek-flash / deepseek-v4-pro / MiniMax-M3.1-Flash / MiniMax-M4）在同一份提示词下各采样 20 次、共 800 条声明，逐条判定：798 条有效（2 条因违反「至多 2 个活跃列」记为无效），其中 754 条被证实、44 条被驳回、0 条无法判定。
+- 详见 `claim-verifier/README.md`、`claim-verifier/results/summary.md` 与 `claim-verifier/BENCHMARK.md`（把这套管线当作可复用基准的用法）。

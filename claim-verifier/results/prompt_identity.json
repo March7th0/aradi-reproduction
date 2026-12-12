@@ -1,0 +1,844 @@
+{
+ "dsflash_1": {
+  "session_id": "mvs_9175aaa9bf30452fb01ca006a195411c",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-39-517-session_bXZzXzkxNzVhYWE5YmYzMDQ1MmZiMDFjYTAwNmExOTU0MTFj\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_10": {
+  "session_id": "mvs_b9a110f156d04c6b94147d62b5804862",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-40-030-session_bXZzX2I5YTExMGYxNTZkMDRjNmI5NDE0N2Q2MmI1ODA0ODYy\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_11": {
+  "session_id": "mvs_b5654d9ae2c64d55aec506b7e8987832",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-25-43-493-session_bXZzX2I1NjU0ZDlhZTJjNjRkNTVhZWM1MDZiN2U4OTg3ODMy\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_12": {
+  "session_id": "mvs_31e276e16a4d46458b3c96dabfbfc17c",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-25-58-788-session_bXZzXzMxZTI3NmUxNmE0ZDQ2NDU4YjNjOTZkYWJmYmZjMTdj\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_13": {
+  "session_id": "mvs_df648c6b9dad43eda61a30d569bc08c6",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-30-42-323-session_bXZzX2RmNjQ4YzZiOWRhZDQzZWRhNjFhMzBkNTY5YmMwOGM2\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_14": {
+  "session_id": "mvs_243423cbc9814965a93c1961e64baf1a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-34-19-486-session_bXZzXzI0MzQyM2NiYzk4MTQ5NjVhOTNjMTk2MWU2NGJhZjFh\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_15": {
+  "session_id": "mvs_d5b01cb483b9418fa71dc80e3cdee9d2",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-40-22-099-session_bXZzX2Q1YjAxY2I0ODNiOTQxOGZhNzFkYzgwZTNjZGVlOWQy\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_16": {
+  "session_id": "mvs_2830842b4d9d49c8842912821347b7a7",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-41-45-286-session_bXZzXzI4MzA4NDJiNGQ5ZDQ5Yzg4NDI5MTI4MjEzNDdiN2E3\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_17": {
+  "session_id": "mvs_9757509ef87b49928b78754cb4b06730",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-46-57-540-session_bXZzXzk3NTc1MDllZjg3YjQ5OTI4Yjc4NzU0Y2I0YjA2NzMw\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_18": {
+  "session_id": "mvs_a9df4b9e5c7944cc979d4fce6e49377a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-50-44-420-session_bXZzX2E5ZGY0YjllNWM3OTQ0Y2M5NzlkNGZjZTZlNDkzNzdh\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 2,
+  "extra_user_messages": [
+   {
+    "raw_len": 417,
+    "stripped_len": 0,
+    "sha256_16": "e3b0c44298fc1c14",
+    "raw_sha256_16": "7f497bd32c176128"
+   }
+  ]
+ },
+ "dsflash_19": {
+  "session_id": "mvs_17bac7283eee456c9a7b25f8c17a2725",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-52-11-596-session_bXZzXzE3YmFjNzI4M2VlZTQ1NmM5YTdiMjVmOGMxN2EyNzI1\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_2": {
+  "session_id": "mvs_8729f719d6474f4694cb3c477af316ca",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-39-680-session_bXZzXzg3MjlmNzE5ZDY0NzRmNDY5NGNiM2M0NzdhZjMxNmNh\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_20": {
+  "session_id": "mvs_ca42b7d856bc4a059697fbb18ecd9a87",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-57-57-204-session_bXZzX2NhNDJiN2Q4NTZiYzRhMDU5Njk3ZmJiMThlY2Q5YTg3\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_3": {
+  "session_id": "mvs_e3df65adbf7f408595399f51e128f191",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-39-830-session_bXZzX2UzZGY2NWFkYmY3ZjQwODU5NTM5OWY1MWUxMjhmMTkx\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_4": {
+  "session_id": "mvs_9f2cf8807d0a4e89b8232c7b9ab68fe8",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-39-981-session_bXZzXzlmMmNmODgwN2QwYTRlODliODIzMmM3YjlhYjY4ZmU4\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_5": {
+  "session_id": "mvs_c4f5960c2c9b4a5bbc4e5e4f622dbdfd",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-40-119-session_bXZzX2M0ZjU5NjBjMmM5YjRhNWJiYzRlNWU0ZjYyMmRiZGZk\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_6": {
+  "session_id": "mvs_198131f01dfb42dd815b6093ae4e93d5",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-28-417-session_bXZzXzE5ODEzMWYwMWRmYjQyZGQ4MTViNjA5M2FlNGU5M2Q1\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_7": {
+  "session_id": "mvs_44cffd84e4d84fbe871cdc3d4fad1f57",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-28-600-session_bXZzXzQ0Y2ZmZDg0ZTRkODRmYmU4NzFjZGMzZDRmYWQxZjU3\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_8": {
+  "session_id": "mvs_835e8e727bf448a5a46a85dff680aed2",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-28-805-session_bXZzXzgzNWU4ZTcyN2JmNDQ4YTVhNDZhODVkZmY2ODBhZWQy\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dsflash_9": {
+  "session_id": "mvs_919e98f5b02a459ea332f681d6a0afe1",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-39-054-session_bXZzXzkxOWU5OGY1YjAyYTQ1OWVhMzMyZjY4MWQ2YTBhZmUx\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_1": {
+  "session_id": "mvs_ed274d1aa551493ebb713552596a5cd5",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-40-848-session_bXZzX2VkMjc0ZDFhYTU1MTQ5M2ViYjcxMzU1MjU5NmE1Y2Q1\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_10": {
+  "session_id": "mvs_41f885503f324bc9a964f6d86ae88644",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-19-48-293-session_bXZzXzQxZjg4NTUwM2YzMjRiYzlhOTY0ZjZkODZhZTg4NjQ0\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_11": {
+  "session_id": "mvs_dd85a5bd40254086b89c9402e3eb3773",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-25-43-675-session_bXZzX2RkODVhNWJkNDAyNTQwODZiODljOTQwMmUzZWIzNzcz\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_12": {
+  "session_id": "mvs_01ef3515a2d444b38df4bc9980771254",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-28-47-597-session_bXZzXzAxZWYzNTE1YTJkNDQ0YjM4ZGY0YmM5OTgwNzcxMjU0\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_13": {
+  "session_id": "mvs_a052844af94545d49c1a1d2ddfb783a6",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-33-43-222-session_bXZzX2EwNTI4NDRhZjk0NTQ1ZDQ5YzFhMWQyZGRmYjc4M2E2\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_14": {
+  "session_id": "mvs_6fa234b4f6994855939e2794d10f4fc6",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-35-52-981-session_bXZzXzZmYTIzNGI0ZjY5OTQ4NTU5MzllMjc5NGQxMGY0ZmM2\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_15": {
+  "session_id": "mvs_2f678fcbf11148bcb0a178b98632979d",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-40-22-338-session_bXZzXzJmNjc4ZmNiZjExMTQ4YmNiMGExNzhiOTg2MzI5Nzlk\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_16": {
+  "session_id": "mvs_d2e3e4fb223d4142a0273b387d347b8d",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-41-45-489-session_bXZzX2QyZTNlNGZiMjIzZDQxNDJhMDI3M2IzODdkMzQ3Yjhk\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_17": {
+  "session_id": "mvs_702b96a82f744f86bf8f3a859560b412",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-48-37-514-session_bXZzXzcwMmI5NmE4MmY3NDRmODZiZjhmM2E4NTk1NjBiNDEy\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_18": {
+  "session_id": "mvs_2f4c258666144d6ba8cf9c2a7362bf4d",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-50-44-595-session_bXZzXzJmNGMyNTg2NjYxNDRkNmJhOGNmOWMyYTczNjJiZjRk\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_19": {
+  "session_id": "mvs_2e01b54eccff488aa537ef378ed80943",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-54-35-636-session_bXZzXzJlMDFiNTRlY2NmZjQ4OGFhNTM3ZWYzNzhlZDgwOTQz\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_2": {
+  "session_id": "mvs_e998bfbb442c48d08383a35dc4b28236",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-40-982-session_bXZzX2U5OThiZmJiNDQyYzQ4ZDA4MzgzYTM1ZGM0YjI4MjM2\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_20": {
+  "session_id": "mvs_b18576783c8d491e81f545266248aea2",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-58-40-478-session_bXZzX2IxODU3Njc4M2M4ZDQ5MWU4MWY1NDUyNjYyNDhhZWEy\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_3": {
+  "session_id": "mvs_ae6d6a0c4f5d4efc80cd692e9e45dfcc",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-41-116-session_bXZzX2FlNmQ2YTBjNGY1ZDRlZmM4MGNkNjkyZTllNDVkZmNj\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_4": {
+  "session_id": "mvs_bb604f3dc3ac45ed85a23837f99bfa21",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-41-243-session_bXZzX2JiNjA0ZjNkYzNhYzQ1ZWQ4NWEyMzgzN2Y5OWJmYTIx\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_5": {
+  "session_id": "mvs_997f77feb2e54f15b76c1569718a0180",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-35-41-605-session_bXZzXzk5N2Y3N2ZlYjJlNTRmMTViNzZjMTU2OTcxOGEwMTgw\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_6": {
+  "session_id": "mvs_edd82160864a4cc7be9ffc1ba9e3516d",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-28-982-session_bXZzX2VkZDgyMTYwODY0YTRjYzdiZTlmZmMxYmE5ZTM1MTZk\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_7": {
+  "session_id": "mvs_fe4c3863994c42dbae4ca2c12eb0fa1a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-29-191-session_bXZzX2ZlNGMzODYzOTk0YzQyZGJhZTRjYTJjMTJlYjBmYTFh\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_8": {
+  "session_id": "mvs_55c37afca6324f26bf5e53e284eea410",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-29-375-session_bXZzXzU1YzM3YWZjYTYzMjRmMjZiZjVlNTNlMjg0ZWVhNDEw\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "dspro_9": {
+  "session_id": "mvs_0eff281006434acaa8b2ddb99da931e4",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-39-264-session_bXZzXzBlZmYyODEwMDY0MzRhY2FhOGIyZGRiOTlkYTkzMWU0\\messages.jsonl",
+  "raw_len": 1980,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_1": {
+  "session_id": "mvs_ccb4eed265714cdb86dc9dbda8091142",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-45-32-235-session_bXZzX2NjYjRlZWQyNjU3MTRjZGI4NmRjOWRiZGE4MDkxMTQy\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_10": {
+  "session_id": "mvs_28baccae34dc4be08f52a4963a4ba417",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-21-23-889-session_bXZzXzI4YmFjY2FlMzRkYzRiZTA4ZjUyYTQ5NjNhNGJhNDE3\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_11": {
+  "session_id": "mvs_185c792779eb4e49adab77faa085beca",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-25-43-836-session_bXZzXzE4NWM3OTI3NzllYjRlNDlhZGFiNzdmYWEwODViZWNh\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 2,
+  "extra_user_messages": [
+   {
+    "raw_len": 417,
+    "stripped_len": 0,
+    "sha256_16": "e3b0c44298fc1c14",
+    "raw_sha256_16": "7f497bd32c176128"
+   }
+  ]
+ },
+ "m31flash_12": {
+  "session_id": "mvs_7ae50956b4da4e7787b9986c3906771e",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-29-02-393-session_bXZzXzdhZTUwOTU2YjRkYTRlNzc4N2I5OTg2YzM5MDY3NzFl\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 2,
+  "extra_user_messages": [
+   {
+    "raw_len": 417,
+    "stripped_len": 0,
+    "sha256_16": "e3b0c44298fc1c14",
+    "raw_sha256_16": "7f497bd32c176128"
+   }
+  ]
+ },
+ "m31flash_13": {
+  "session_id": "mvs_533d4e70460746e1bd29a877e4fc5c21",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-34-07-876-session_bXZzXzUzM2Q0ZTcwNDYwNzQ2ZTFiZDI5YTg3N2U0ZmM1YzIx\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_14": {
+  "session_id": "mvs_4d78c96fd24d4750ba0a5e7faee13700",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-38-15-088-session_bXZzXzRkNzhjOTZmZDI0ZDQ3NTBiYTBhNWU3ZmFlZTEzNzAw\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_15": {
+  "session_id": "mvs_dd07da6a80194c789fd15d4f7073b3ee",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-40-22-520-session_bXZzX2RkMDdkYTZhODAxOTRjNzg5ZmQxNWQ0ZjcwNzNiM2Vl\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_16": {
+  "session_id": "mvs_fbd9f7804df84551a38521e17f4b866a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-42-30-722-session_bXZzX2ZiZDlmNzgwNGRmODQ1NTFhMzg1MjFlMTdmNGI4NjZh\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_17": {
+  "session_id": "mvs_8e74310181754347a0595f62384ed57b",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-48-49-350-session_bXZzXzhlNzQzMTAxODE3NTQzNDdhMDU5NWY2MjM4NGVkNTdi\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_18": {
+  "session_id": "mvs_85c3c98167b84c34b9995e5f38ac18de",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-50-57-611-session_bXZzXzg1YzNjOTgxNjdiODRjMzRiOTk5NWU1ZjM4YWMxOGRl\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 2,
+  "extra_user_messages": [
+   {
+    "raw_len": 417,
+    "stripped_len": 0,
+    "sha256_16": "e3b0c44298fc1c14",
+    "raw_sha256_16": "7f497bd32c176128"
+   }
+  ]
+ },
+ "m31flash_19": {
+  "session_id": "mvs_62e799a89d3b486f82519a29758ac867",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-57-56-569-session_bXZzXzYyZTc5OWE4OWQzYjQ4NmY4MjUxOWEyOTc1OGFjODY3\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_2": {
+  "session_id": "mvs_1e34e24e38d842d7802a15c4d7c75404",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-45-32-424-session_bXZzXzFlMzRlMjRlMzhkODQyZDc4MDJhMTVjNGQ3Yzc1NDA0\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_20": {
+  "session_id": "mvs_fed962fb967340059a5e8e057e1a0082",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\13-03-00-802-session_bXZzX2ZlZDk2MmZiOTY3MzQwMDU5YTVlOGUwNTdlMWEwMDgy\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_3": {
+  "session_id": "mvs_77cdf44a168848679f5a15f6262b3dbc",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-45-32-627-session_bXZzXzc3Y2RmNDRhMTY4ODQ4Njc5ZjVhMTVmNjI2MmIzZGJj\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 2,
+  "extra_user_messages": [
+   {
+    "raw_len": 417,
+    "stripped_len": 0,
+    "sha256_16": "e3b0c44298fc1c14",
+    "raw_sha256_16": "7f497bd32c176128"
+   }
+  ]
+ },
+ "m31flash_4": {
+  "session_id": "mvs_edb9cdb86e8c42459456eccc3f3439f0",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-45-32-913-session_bXZzX2VkYjljZGI4NmU4YzQyNDU5NDU2ZWNjYzNmMzQzOWYw\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_5": {
+  "session_id": "mvs_b3f02fa74d4e45369a633a6cb5ce7934",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-45-33-071-session_bXZzX2IzZjAyZmE3NGQ0ZTQ1MzY5YTYzM2E2Y2I1Y2U3OTM0\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_6": {
+  "session_id": "mvs_f5e40b64bb004a5c9bd791cd7cf3cd3c",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-29-543-session_bXZzX2Y1ZTQwYjY0YmIwMDRhNWM5YmQ3OTFjZDdjZjNjZDNj\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_7": {
+  "session_id": "mvs_b56bdad6d5934acd929d71af18a62991",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-29-752-session_bXZzX2I1NmJkYWQ2ZDU5MzRhY2Q5MjlkNzFhZjE4YTYyOTkx\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_8": {
+  "session_id": "mvs_315700fb37c24b82a3a6c4e0ddeef603",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-29-932-session_bXZzXzMxNTcwMGZiMzdjMjRiODJhM2E2YzRlMGRkZWVmNjAz\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m31flash_9": {
+  "session_id": "mvs_d060738b3b514b7a9de60e32a2ae29bc",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-39-442-session_bXZzX2QwNjA3MzhiM2I1MTRiN2E5ZGU2MGUzMmEyYWUyOWJj\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_1": {
+  "session_id": "mvs_19a0d640ccbf4887a22a10626582de99",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-59-24-896-session_bXZzXzE5YTBkNjQwY2NiZjQ4ODdhMjJhMTA2MjY1ODJkZTk5\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_10": {
+  "session_id": "mvs_31644ab2af0a427091dfbda87580d785",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-25-24-295-session_bXZzXzMxNjQ0YWIyYWYwYTQyNzA5MWRmYmRhODc1ODBkNzg1\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_11": {
+  "session_id": "mvs_120092782c6c424f8add7279c1dd9662",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-25-44-015-session_bXZzXzEyMDA5Mjc4MmM2YzQyNGY4YWRkNzI3OWMxZGQ5NjYy\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_12": {
+  "session_id": "mvs_4ab9ac38b791469da4e623864de9bf9e",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-29-02-560-session_bXZzXzRhYjlhYzM4Yjc5MTQ2OWRhNGU2MjM4NjRkZTliZjll\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_13": {
+  "session_id": "mvs_47950ee613274d4285da31d462688939",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-34-19-273-session_bXZzXzQ3OTUwZWU2MTMyNzRkNDI4NWRhMzFkNDYyNjg4OTM5\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_14": {
+  "session_id": "mvs_a0a6157e3e914ba2b072de2dad5be83a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-38-15-251-session_bXZzX2EwYTYxNTdlM2U5MTRiYTJiMDcyZGUyZGFkNWJlODNh\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_15": {
+  "session_id": "mvs_8e325b03540b4dd091a265e841ddc775",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-41-03-647-session_bXZzXzhlMzI1YjAzNTQwYjRkZDA5MWEyNjVlODQxZGRjNzc1\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 2,
+  "extra_user_messages": [
+   {
+    "raw_len": 417,
+    "stripped_len": 0,
+    "sha256_16": "e3b0c44298fc1c14",
+    "raw_sha256_16": "7f497bd32c176128"
+   }
+  ]
+ },
+ "m4_16": {
+  "session_id": "mvs_09db81c2ec824305ba9966692e018295",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-46-42-187-session_bXZzXzA5ZGI4MWMyZWM4MjQzMDViYTk5NjY2OTJlMDE4Mjk1\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_17": {
+  "session_id": "mvs_f107814272f645e097275099759b48a5",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-50-01-464-session_bXZzX2YxMDc4MTQyNzJmNjQ1ZTA5NzI3NTA5OTc1OWI0OGE1\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_18": {
+  "session_id": "mvs_462c866797e94490a0986e64133735c7",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-52-11-376-session_bXZzXzQ2MmM4NjY3OTdlOTQ0OTBhMDk4NmU2NDEzMzczNWM3\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_19": {
+  "session_id": "mvs_ae2c64385e6d40cdb962ca9ae8766757",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-57-56-754-session_bXZzX2FlMmM2NDM4NWU2ZDQwY2RiOTYyY2E5YWU4NzY2NzU3\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_2": {
+  "session_id": "mvs_d601063492074a3f8679b2ebe27b447f",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-59-25-051-session_bXZzX2Q2MDEwNjM0OTIwNzRhM2Y4Njc5YjJlYmUyN2I0NDdm\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_20": {
+  "session_id": "mvs_5075639ce8ce4b3fa464d7efc962e3b1",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\13-03-00-972-session_bXZzXzUwNzU2MzljZThjZTRiM2ZhNDY0ZDdlZmM5NjJlM2Ix\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_3": {
+  "session_id": "mvs_5459aa0e4bd24090b1770fcaac8edba0",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-59-25-224-session_bXZzXzU0NTlhYTBlNGJkMjQwOTBiMTc3MGZjYWFjOGVkYmEw\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_4": {
+  "session_id": "mvs_11cb381e0bc24b0d9cd676761a8f06ff",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-59-25-387-session_bXZzXzExY2IzODFlMGJjMjRiMGQ5Y2Q2NzY3NjFhOGYwNmZm\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_5": {
+  "session_id": "mvs_708bc99b1bcb463ea5692a1c2703da66",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\09-59-25-604-session_bXZzXzcwOGJjOTliMWJjYjQ2M2VhNTY5MmExYzI3MDNkYTY2\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_6": {
+  "session_id": "mvs_39b94359d279438aac7d2082a9f3308a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-09-30-103-session_bXZzXzM5Yjk0MzU5ZDI3OTQzOGFhYzdkMjA4MmE5ZjMzMDhh\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_7": {
+  "session_id": "mvs_bec3667087ba43ffb40e07fbe094e1e2",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-38-636-session_bXZzX2JlYzM2NjcwODdiYTQzZmZiNDBlMDdmYmUwOTRlMWUy\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_8": {
+  "session_id": "mvs_fed1a2c5995244cea40bad57cc384fff",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-38-808-session_bXZzX2ZlZDFhMmM1OTk1MjQ0Y2VhNDBiYWQ1N2NjMzg0ZmZm\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ },
+ "m4_9": {
+  "session_id": "mvs_ccb7f69f8cef494dbbdcb2b41dcc347a",
+  "log": "F:\\Program Files\\.minimax\\v2\\sessions\\2026\\12\\12\\12-17-39-779-session_bXZzX2NjYjdmNjlmOGNlZjQ5NGRiYmRjYjJiNDFkY2MzNDdh\\messages.jsonl",
+  "raw_len": 844,
+  "stripped_len": 331,
+  "sha256_16": "d16370293820299e",
+  "matches_wrapper": true,
+  "user_message_count": 1,
+  "extra_user_messages": []
+ }
+}

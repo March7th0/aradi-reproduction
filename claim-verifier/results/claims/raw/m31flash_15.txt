@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1900" truncated="false" />
+I'll read the prompt file to see exactly what's required.
+{"claims":[
+{"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"Col0=8. L0 spreads it to cols {30,0,11}; round-2 output D on all three gives p=2^-7+2^-10, so maxprob>=2^-7."},
+{"type":"maxprob","din":["00000000","00000010","00000000","00000000"],"k":7,"note":"Col4=2. L0 gives 3 active cols; round-2 output 3 on all three yields p=2^-7+2^-9."},
+{"type":"maxprob","din":["00000000","00000200","00000200","00000000"],"k":7,"note":"Col9=6 (x,y). 3 active cols after L0; round-2 output 4 on all three gives p=2^-7."},
+{"type":"maxprob","din":["00000000","00004000","00000000","00004000"],"k":7,"note":"Col14=A (x,z). 3 active cols after L0; round-2 output 3 gives p=2^-7+2^-9."},
+{"type":"maxprob","din":["00000000","00000000","00040000","00040000"],"k":7,"note":"Col18=C (y,z). 3 active cols after L0; round-2 output 4 on all three gives p=2^-7+2^-9."},
+{"type":"maxprob","din":["00000000","00800000","00000000","00800000"],"k":7,"note":"Col23=E (w,x,y). 3 active cols after L0; round-2 output D gives p=2^-7+2^-11."},
+{"type":"maxprob","din":["10000000","10000000","00000000","00000000"],"k":7,"note":"Col28=3 (w,x). 3 active cols after L0; round-2 output 1 gives p=2^-7+2^-11."},
+{"type":"maxprob","din":["00000000","00000000","00000000","01000020"],"k":7,"note":"Cols 5 and 24 = 8. L0 images overlap in cols {19,0}; equal round-1 values cancel them, p=2^-7+2^-9."},
+{"type":"exact","din":["00000000","00000000","80001000","80001000"],"dout":["00000000","00000000","82801140","00000000"],"k":7,"note":"Cols 12,31 = C. Overlap cols {26,7} cancel; dout2=4 at cols 12,31, so p=2^-7+2^-10."},
+{"type":"exact","din":["00000000","00400008","00000000","00400008"],"dout":["4041A008","4041A008","00000000","00000000"],"k":7,"note":"Cols 3,22 = A. Overlap cols {17,14} cancel; dout2=3 at cols 3,22, so p=2^-7+2^-10."}
+]}
+</task_output>

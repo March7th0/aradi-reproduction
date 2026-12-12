@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1935" truncated="false" />
+{"claims":[
+{"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"Active col 0, diff 3. Spread to cols 0,11,30; gamma=1 there gives 34/4096 > 2^-7."},
+{"type":"maxprob","din":["00000000","00000020","00000000","00000020"],"k":7,"note":"Active col 5, diff A. Spread cols 0,5,19; eta in {2,3,A} with gamma=3 gives 40/4096 > 2^-7."},
+{"type":"maxprob","din":["00000000","00000100","00000000","00000000"],"k":7,"note":"Active col 8, diff 2. Spread cols 3,8,22; eta in {2,3,A} with gamma=3 gives 40/4096 > 2^-7."},
+{"type":"maxprob","din":["00000000","00001000","00001000","00000000"],"k":7,"note":"Active col 12, diff 6. Spread cols 7,12,26; eta in {4,6,E} with gamma=4 gives 32/4096 = 2^-7."},
+{"type":"maxprob","din":["00000000","00000000","00010000","00010000"],"k":7,"note":"Active col 16, diff C. Spread cols 8,16,27; eta in {4,6,C} with gamma=4 gives 40/4096 > 2^-7."},
+{"type":"maxprob","din":["00000000","00000000","00000000","00100000"],"k":7,"note":"Active col 20, diff 8. Spread cols 12,20,31; eta in {8,9,C} with gamma=C gives 34/4096 > 2^-7."},
+{"type":"maxprob","din":["00000000","08000000","08000000","08000000"],"k":7,"note":"Active col 27, diff E. Spread cols 3,22,27; eta in {4,8,F} with gamma=D gives 33/4096 > 2^-7."},
+{"type":"maxprob","din":["00000000","80000000","00000000","00000000"],"k":7,"note":"Active col 31, diff 2. Spread cols 7,26,31; eta in {2,3,A} with gamma=3 gives 40/4096 > 2^-7."},
+{"type":"exact","din":["00000000","00000001","00000001","00000000"],"dout":["00000000","00000000","49400CA1","00000000"],"k":7,"note":"eta in {4,6,E} with gamma=4 on cols 0,11,30 gives y=0x40000801; L1 gives 0x49400CA1. p = 2^-7 exactly."},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"eta in {2,3,A} with gamma=3 on cols 0,11,30 gives w=x=0x40000801; L1 gives 0x49400CA1 each. p = 5/512 > 2^-7."}
+]}
+</task_output>

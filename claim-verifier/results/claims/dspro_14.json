@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column value 2; sum over b of DDT paths = 640/2^16 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column value A; same support as row 2, path sum 640/2^16"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column value 3; path sum 544/2^16 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column value 8; path sum 544/2^16 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column value E; path sum 544/2^16 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000801",
+    "00000000",
+    "00000000"
+   ],
+   "k": 11,
+   "note": "two active columns 0 and 11 with value 2; L0 spreads overlap at 11 and cancel, sum 9216/16^6"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000003",
+    "00000000",
+    "00000000"
+   ],
+   "k": 14,
+   "note": "two active columns 0 and 1 with value 2; no spread overlap, sum 640^2/16^8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "single active column value 1; path sum 320/2^16 >= 2^-8"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "p = 640/2^16 for this pair, via b in {2,3,A} through columns {0,11,30}"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000801",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "4B0A04C5",
+    "4B0A04C5",
+    "00000000",
+    "00000000"
+   ],
+   "k": 11,
+   "note": "p = 9216/16^6 for this pair, via b in {2,3,A} through columns {0,6,25,30}"
+  }
+ ]
+}

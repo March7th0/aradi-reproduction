@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 16, column value 2. One active S-box; its output difference hits exactly 3 columns, all with the same pattern s. With s2 pattern 3 on those columns p = 2^-8+2^-8+2^-9 = 5/512."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00100000",
+    "00000000",
+    "00100000"
+   ],
+   "k": 7,
+   "note": "Column 20, column value A. Same three-column spread; s2 pattern 3 gives p = 2^-8+2^-8+2^-9 = 5/512 > 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "01000000",
+    "01000000"
+   ],
+   "k": 7,
+   "note": "Column 24, column value C. The spread columns carry pattern C; s2 pattern 4 gives p = 2^-8+2^-9+2^-8 = 5/512."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00001000",
+    "00001000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 12, column value 3. S-box output in {1,3,5,6}; s2 pattern 1 on the three spread columns gives p = 2^-7+2^-11."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "10000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 28, column value 2. Spread is exactly three columns with identical pattern; s2 pattern 3 gives p = 5/512."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000010",
+    "00000000",
+    "00000010"
+   ],
+   "k": 7,
+   "note": "Column 4, column value A. Spread is position independent; s2 pattern 3 gives p = 5/512."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000100",
+    "00000100"
+   ],
+   "k": 7,
+   "note": "Column 8, column value C. s2 pattern 4 on the three spread columns gives p = 2^-8+2^-9+2^-8 = 5/512."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 0, column value 3. s2 pattern 1 gives p = 2^-7+2^-11 > 2^-7."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00010000"
+   ],
+   "dout": [
+    "0C290314",
+    "0C290314",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 16 value A. Round-1 S-box output = pattern 3 on columns 8,16,27 only, L1 maps it to dout; p = 2^-8+2^-8+2^-9 = 5/512."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00010000",
+    "00010000"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "0C290314",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 16 value C. Round-1 S-box output = pattern 4 on columns 8,16,27 only, L1 maps it to dout; p = 2^-8+2^-9+2^-8 = 5/512."
+  }
+ ]
+}

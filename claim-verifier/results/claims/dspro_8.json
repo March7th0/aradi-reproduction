@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column value 2; p_max=640/65536 via DDT rows 2,3,A at c=3"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column value 3; p_max=544/65536 via DDT rows 1,3 at c=1"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column value 8; p_max=544/65536 via DDT rows 8,9,C at c=C"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column value A; p_max=640/65536 via DDT rows 2,3,A at c=3"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column value C; p_max=640/65536 via DDT rows 4,6,C at c=4"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "single active column value 1; p_max=320/65536 via DDT rows 1,5 at c=5"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000001",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "single active column value 5; p_max=304/65536 via DDT rows 2,5,7,A,F at c=2"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 8,
+   "note": "single active column value B; p_max=304/65536 via DDT rows 8,9,B,E,F at c=8"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00010000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "0c290314",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "col16 diff 3, path b in {1,3,5,6} c=1: p=544/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "0c290314",
+    "0c290314",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "col16 diff 2, path b in {2,3,A} c=3: p=640/65536"
+  }
+ ]
+}

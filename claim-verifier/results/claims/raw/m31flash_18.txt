@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1867" truncated="false" />
+I'll read the prompt file first.
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"1 active column, value 2. L0 spreads it to 3 active columns; best dout gives p=40/4096 >= 2^-7."},
+{"type":"maxprob","din":["00000020","00000020","00000000","00000000"],"k":7,"note":"1 active column, value 3 (w,x bits, col 5). 3 active columns after L0; p_max=34/4096 >= 2^-7."},
+{"type":"maxprob","din":["00000000","00000800","00000800","00000000"],"k":7,"note":"1 active column, value 6 (x,y bits, col 11). p_max=40/4096 >= 2^-7."},
+{"type":"maxprob","din":["00000000","00000000","00000000","00010000"],"k":7,"note":"1 active column, value 8 (z bit, col 16). 3 active columns after L0; p_max=34/4096 >= 2^-7."},
+{"type":"maxprob","din":["00000000","00200000","00000000","00200000"],"k":7,"note":"1 active column, value A (x,z bits, col 21). p_max=40/4096 >= 2^-7."},
+{"type":"maxprob","din":["00000000","04000000","00000000","00000000"],"k":7,"note":"1 active column, value 2 (x bit, col 26). p_max=40/4096 >= 2^-7."},
+{"type":"maxprob","din":["00000008","00000000","00000000","00000000"],"k":8,"note":"1 active column, value 1 (w bit, col 3). p_max=19/4096, which is >= 2^-8 but < 2^-7."},
+{"type":"maxprob","din":["00000200","00000000","00000000","00000200"],"k":8,"note":"1 active column, value 9 (w,z bits, col 9). p_max=27/4096 >= 2^-8."},
+{"type":"exact","din":["00000000","00000001","00000001","00000001"],"dout":["00000000","00000000","49400CA1","00000000"],"k":7,"note":"Col 0 value E; L0 spreads to cols 0,11,30. dout'=value 4 at those cols, dout=L1(dout'). p=32/4096=2^-7 exactly."},
+{"type":"exact","din":["00000000","00012000","00000000","00000000"],"dout":["05012280","05012280","00000000","00000000"],"k":8,"note":"2 active cols (16,13) value 2; L0 cancels their spread overlap. dout'=value 3 at cols 16,13. p>=2^-8."}
+]}
+</task_output>

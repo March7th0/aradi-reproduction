@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column, value 2; L spreads it to 3 columns all of value b; best dout gives 640/65536=2^-6.68"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column, value A (x+z); same 3-column image structure; max p=640/65536=2^-6.68"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000002",
+    "00000002"
+   ],
+   "k": 7,
+   "note": "column 1, value C (y+z); 3-column image; max p=640/65536=2^-6.68"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000004",
+    "00000004",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 2, value 3 (w+x); max p=544/65536=2^-6.91"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000010"
+   ],
+   "k": 7,
+   "note": "column 4, value 8 (z only); max p=544/65536=2^-6.91"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000080",
+    "00000080",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 7, value 6 (x+y); max p=512/65536=2^-7 exactly"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000200",
+    "00000200",
+    "00000200"
+   ],
+   "k": 7,
+   "note": "column 9, value E (x+y+z); max p=512/65536=2^-7 exactly"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 16 (high half), value 2; still exactly 3 active columns after L; max p=640/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "round-2 S-box diff 3 at the 3 columns; p=(4+4+2)/16*(4/16)^3=640/65536=2^-6.68"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "round-2 S-box diff 4 at the 3 columns; p=(4+2+4)/16*(4/16)^3=640/65536=2^-6.68"
+  }
+ ]
+}

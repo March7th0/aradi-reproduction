@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000002",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Single active column 1, value 2 (x). Intermediate u=3 at the 3 image columns: 2^-8+2^-8+2^-9 = 640/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000004",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 2, value 2 (x). Same structure by bit-position symmetry; p = 2^-7+2^-9."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000002",
+    "00000000",
+    "00000002"
+   ],
+   "k": 7,
+   "note": "Column 1, value A (x,z). Three characteristics via u=3 sum to 2^-7+2^-9."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000004",
+    "00000000",
+    "00000004"
+   ],
+   "k": 7,
+   "note": "Column 2, value A (x,z). p = 640/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000002",
+    "00000002"
+   ],
+   "k": 7,
+   "note": "Column 1, value C (y,z). u=4: 2^-8+2^-8+2^-9."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000004",
+    "00000004"
+   ],
+   "k": 7,
+   "note": "Column 2, value C (y,z). p = 2^-7+2^-9."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000008",
+    "00000008",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 3, value 3 (w,x). u=1: 2^-8+2^-8+2^-9 = 544/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "Column 0, value 8 (z). u=C: 544/65536 = 2^-8+2^-8+2^-9."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 0 value 2; L0 spreads to columns 0,11,30; dout=L1 of value 3 on those columns. p=640/65536."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Column 0 value C; image columns 0,11,30 carry value 4; dout=L1 of that state. p=640/65536."
+  }
+ ]
+}

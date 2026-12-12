@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000008",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit3), a=1. Round0 S-box: b=1 w.p. 2^-2 (DDT 4/16). L0 spreads to 3 active cols; each round-1 S-box then hits DDT 4/16 = 2^-2. Max p >= 2^-2 * 2^-6 = 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit0), a=2 (x-bit). Best b=2 with DDT[2][2]=4 (2^-2); L0 yields 3 active cols, row-2 max entry 4 -> 2^-2 each. Max p >= 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit0), a=3 (w|x). DDT[3][3]=4 -> b=3 (2^-2); after L0 the three active cols each carry value 3, DDT row 3 max 4 -> 2^-2 each. Max p >= 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000020",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit5), a=4 (y-bit). DDT[4][4]=4 -> b=4 (2^-2); L0 spreads to 3 active cols (c, c+11, 16+(c+14)%16), each 2^-2 in round 1. Max p >= 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00001000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit12), a=8 (z-bit). DDT[8][8]=4 -> b=8 (2^-2); 3 active cols after L0, DDT row 8 max 4 -> 2^-2 each. Max p >= 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00100000",
+    "00100000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit20), a=6 (x|y). DDT[6][4]=4 -> b=4 (2^-2); 3 active cols in round 1, row-4 max 4 -> 2^-2 each. Max p >= 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "02000000",
+    "00000000",
+    "00000000",
+    "02000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit25), a=9 (w|z). DDT[9][3]=4 -> b=3 (2^-2); L0 gives 3 active cols, DDT row 3 max 4 -> 2^-2 each. Max p >= 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "80000000",
+    "80000000"
+   ],
+   "k": 8,
+   "note": "1 active col (bit31), a=C (y|z). DDT[C][C]=4 -> b=C (2^-2); 3 active cols after L0 (high-half case), row-C max 4 -> 2^-2 each. Max p >= 2^-8."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "Col0 a=1 -> b=1 (2^-2); L0 gives w=0x40000801 (cols 0,11,30 all value 1); round 1 outputs 1 at each (2^-6); L1 (10,9,11) -> w=0x49400CA1. p = 2^-8 + 2^-11."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00100000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "00000000",
+    "C2903140",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "Col20 a=2 -> b=2 (2^-2); L0 gives x=0x80101000 (cols 31,20,12 value 2); round 1 outputs 2 at each (2^-6); L1 -> x=0xC2903140. p >= 2^-8."
+  }
+ ]
+}

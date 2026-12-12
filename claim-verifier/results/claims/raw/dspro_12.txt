@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1480" truncated="false" />
+{"claims":[
+  {"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"col0 a=2: b=2,3,A paths to v=3 dout sum to 2^-7+2^-9"},
+  {"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"col0 a=3: b=1,3,5 paths to v=1 dout sum to 2^-7+2^-11"},
+  {"type":"maxprob","din":["00000000","00000001","00000001","00000000"],"k":7,"note":"col0 a=6: b=4,6,E paths to v=4 dout sum to exactly 2^-7"},
+  {"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"col0 a=8: b=8,9,C paths to v=C dout sum to 2^-7+2^-11"},
+  {"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"col0 a=A: b=2,3,A paths to v=3 dout sum to 2^-7+2^-9"},
+  {"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"col0 a=C: b=4,6,C paths to v=4 dout sum to 2^-7+2^-9"},
+  {"type":"maxprob","din":["00000000","00000001","00000001","00000001"],"k":7,"note":"col0 a=E: b=4,6,E paths to v=4 dout sum to exactly 2^-7"},
+  {"type":"maxprob","din":["00000000","00000000","00000001","00000000"],"k":8,"note":"col0 a=4: b=4,6 paths to v=4 dout sum to 2^-8+2^-9"},
+  {"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["03140C29","03140C29","00000000","00000000"],"k":7,"note":"p=2^-8+2^-8+2^-9=1.25*2^-7"},
+  {"type":"exact","din":["00000001","00000001","00000000","00000000"],"dout":["03140C29","00000000","00000000","00000000"],"k":7,"note":"p=2^-8+2^-8+2^-11"}
+]}
+</task_output>

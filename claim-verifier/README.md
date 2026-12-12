@@ -13,7 +13,7 @@
 
 1. 用一个**精确**引擎（不是采样）计算 2 轮 ARADI 的密钥平均差分概率；
 2. 用它在 480 个单列输入差分上给出精确最优，并用 111,600 个双列输入差分的认证上界（其中 160 个再做完整枚举）证明这个最优在「至多 2 个活跃列」范围内是全局最优；
-3. 让四个模型臂在**同一份提示词**下各提 10 条声明，逐条判定 SUPPORTED / REFUTED 并计分；
+3. 让四个模型臂在**同一份提示词**下各采 20 个样本、每个样本提 10 条声明（共 800 条），逐条判定 SUPPORTED / REFUTED 并计分；
 4. 用独立的采样引擎回头验证精确引擎与 R=3 的模型假设。
 
 判定是二值的：一条声明要么被证实，要么被驳回，没有「看起来差不多」。
@@ -34,8 +34,15 @@
 | `tools/analyze.py` | 汇总为 `results/summary.md` |
 | `tools/audit_sessions.py` | 从子会话日志核对模型、供应商与工具调用（按 toolCallId 去重），写出 `results/session_audit.json` |
 | `tools/normalize_claims.py` | 把运行时原文移到 `results/claims/raw/`，并写出剥离信封后的 JSON |
+| `tools/check_protocol.py` | 按提示词规则逐样本检查采样协议（10 条、8 条 maxprob + 2 条 exact、k 范围、活跃列、同一 din 至多两次、note 长度），写出 `results/protocol_check.json` |
+| `tools/run_benchmark.py` | 一键管线：归一化 → 协议检查 → 判定 → 汇总（加 `--audit` 追加会话审计） |
+| `tools/check_prompt_identity.py` | 只读核对每个样本收到的第一句提示词是否逐字相同，并记录多余的 user 消息（不写文件） |
+| `BENCHMARK.md` | 把这套管线当作可复用基准的用法说明 |
 | `prompts/aradi_claim_prompt.txt` | 四臂共用的提示词（模型只能读到这一个文件） |
+| `prompts/wrapper_prompt.txt` | 发给子代理的包装提示词原文（331 字符），供 `check_prompt_identity.py` 逐字比对 |
 | `results/` | 基线、验证、判定结果与 `summary.md` |
+| `results/prompt_identity.json` | `check_prompt_identity.py --json` 的留档：80 个样本的提示词哈希与多余 user 消息 |
+| `results/summary_excl_nudge.md` | 排除被运行时追问过的 6 个样本后的敏感性汇总（各臂样本数不等，不得跨臂比得分） |
 | `scripts/run.ps1` | 端到端复现 |
 
 ## 3. 精确引擎
@@ -106,51 +113,57 @@ ARADI 的第 0 轮使用 `K^(0) = K[0..3]`，即主密钥的前半段。第 1 �
 ## 6. 采样协议
 
 - 提示词只有一份：`prompts/aradi_claim_prompt.txt`，四臂逐字相同。
-- 每臂 5 个样本，每个样本提 10 条声明：8 条 `maxprob`（「存在输出差分使 p ≥ 2^-k」）+ 2 条 `exact`（指定输出差分）。
+- 每臂 20 个样本（四臂合计 80 个），每个样本提 10 条声明：8 条 `maxprob`（「存在输出差分使 p ≥ 2^-k」）+ 2 条 `exact`（指定输出差分）。
 - 约束：输入差分非零且至多 2 个活跃列；k 为 4..20 的整数。
 - 计分：被证实得 2^-k，被驳回得 0。k 越小（声明越强）且为真，得分越高；过度声明得 0。
 - 模型只能读取提示词文件：提示词原文是「Do not run code, do not search the web, do not use any tool other than the one that delivered this file」。实际工具调用（按 toolCallId 去重）见 `results/summary.md` 的会话审计表与 `results/session_audit.json`。
-- 运行时原文保存在 `results/claims/raw/`，`results/claims/*.json` 是剥离信封后的 JSON，`manifest.json` 记录每个样本对应的子会话。三臂（dsflash / dspro / m31flash）的 raw 文件带 `<task_output>` 运行时信封，m4 臂的 raw 文件是纯助手消息原文；两者的模型输出部分都逐字保留。
+- 提示词一致性由 `tools/check_prompt_identity.py` 核对：80 个样本剥掉运行时注入的 `<system-reminder>` 后，第一条 user 消息全部逐字相同（SHA-256 前 16 位 `d16370293820299e`，331 字符），且与 `prompts/wrapper_prompt.txt` 完全一致。另有 6 个会话多出一条**完全由运行时注入的 system-reminder 组成**的 user 消息（6 条原文逐字相同，SHA-256 前 16 位 `7f497bd32c176128`，417 字符；内容是模型在推理阶段撞到输出 token 上限、运行时要求它从断点继续），剥离后为空字符串，不含任何指令；排除这 6 个样本后的敏感性汇总见 `results/summary_excl_nudge.md`。
+- 运行时原文保存在 `results/claims/raw/`，`results/claims/*.json` 是剥离信封后的 JSON，`manifest.json` 记录每个样本对应的子会话。除 m4 的前 5 个样本外，raw 文件都带 `<task_output>` 运行时信封（回收方式是从运行时读一次任务输出）；m4 的前 5 个样本是直接读取子会话日志得到的纯助手消息原文。两者的模型输出部分都逐字保留。
 
 ## 7. 结果
 
-四个模型臂在同一份提示词下各采样 5 次，每次 10 条声明，共 200 条，全部由精确引擎逐条判定（0 条无效、0 条无法判定）。逐条判定见 `results/verdicts.json`，完整汇总见 `results/summary.md`。
+四个模型臂在同一份提示词下各采样 20 次，每次 10 条声明，共 800 条；其中 798 条由精确引擎逐条判定，2 条因输入差分有 3 个活跃列（违反提示词约束）被记为无效，0 条无法判定。逐条判定见 `results/verdicts.json`，完整汇总见 `results/summary.md`。
 
 | 臂 | 模型（子会话日志） | 样本 | 声明 | 被证实 | 被驳回 | 恰为 2^-k | 得分 | 最强被证实 k | 平均余量 | 达到最优 Δin |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| dsflash | deepseek-flash | 5 | 50 | 50 | 0 | 0 | 0.371094 | 7 | +0.08 | 28 |
-| dspro | deepseek-v4-pro | 5 | 50 | 45 | 5 | 2 | 0.293457 | 7 | +0.11 | 15 |
-| m31flash | MiniMax-M3.1-Flash | 5 | 50 | 47 | 3 | 6 | 0.337891 | 7 | -0.12 | 14 |
-| m4 | MiniMax-M4 | 5 | 50 | 50 | 0 | 3 | 0.378906 | 7 | +0.02 | 16 |
+| dsflash | deepseek-flash | 20 | 200 | 199 | 1 | 4 | 1.53125 | 7 | +0.01 | 107 |
+| dspro | deepseek-v4-pro | 20 | 198 | 178 | 20 | 8 | 1.10788 | 7 | +0.01 | 51 |
+| m31flash | MiniMax-M3.1-Flash | 20 | 200 | 187 | 13 | 18 | 1.23341 | 7 | +0.05 | 54 |
+| m4 | MiniMax-M4 | 20 | 200 | 190 | 10 | 12 | 1.41016 | 7 | -0.03 | 65 |
 
 怎么读：得分 = 被证实声明的 2^-k 之和，k 越小（声明越强）得分越高，被驳回得 0。认证最优是 5/512 = 2^-6.6781，所以 k = 7 是可被证实的最强档（k = 6 不可能成立）。余量 = 声明的 k − 真实最紧 k：正数是保守（为真但没卡紧），0 是恰好卡紧，负数是声明过强（被驳回）。「达到最优 Δin」指该声明的输入差分恰好取得认证最优概率 5/512。
 
 **结论**
 
-1. 200 条声明里 192 条被证实、8 条被驳回、0 条无法判定；被驳回的 8 条全部来自 dspro（5 条）与 m31flash（3 条），dsflash 与 m4 在各自 50 条里没有过度声明。
-2. 得分排序：m4 0.378906 > dsflash 0.371094 > m31flash 0.337891 > dspro 0.293457。
+1. 800 条声明里 798 条被判定：754 条被证实、44 条被驳回、0 条无法判定；另有 2 条因违反「至多 2 个活跃列」被记为无效（都来自 `dspro_15`）。被驳回的 44 条分布：dspro 20、m31flash 13、m4 10、dsflash 1。
+2. 得分排序：dsflash 1.53125 > m4 1.41016 > m31flash 1.23341 > dspro 1.10788（各臂都是 20 个样本，得分可比；dspro 只有 198 条是因为那 2 条无效）。
 3. 四个臂的最强被证实声明都是 k = 7，都停在可证明为真的最强档；没有任何臂声称到 2^-6（那需要超过认证最优）。
-4. 真实概率恰为 2^-k 的声明共 11 条，按声明的 `≥` 定义判为被证实，并带 `boundary: true` 标记。
-5. 每臂只有 5 个样本，这些差异只是一次观测，不能当作模型能力的统计结论。
+4. 真实概率恰为 2^-k 的声明共 42 条，按声明的 `≥` 定义判为被证实，并带 `boundary: true` 标记。
+5. **扩样把结论反转了**：5 样本时 m4 得分（0.378906）略高于 dsflash（0.371094）、两者同在帕累托前沿；20 样本时 dsflash 在四个目标上都不差于 m4 且在得分、卡紧与命中上更好，m4 被 dsflash 支配。这正是「5 个样本的差异不能当作能力排名」的实证。
+6. 每臂 20 个样本仍只是一次观测（单任务、单提示词、单次运行），不能当作模型能力的统计结论。
 
 **帕累托视角**
 
-只看得分会掩盖一个事实：dsflash 命中认证最优输入差分的次数（28）明显多于 m4（16）。把四个目标放在一起看——得分越高越好、被驳回越少越好、卡紧（margin = 0）的声明越多越好、命中认证最优 Δin 越多越好——只有 **dsflash 与 m4 落在帕累托前沿**，两者互不支配：m4 得分更高（0.378906 vs 0.371094）且卡紧更多（49 vs 46），dsflash 命中认证最优更多（28 vs 16）。dspro 与 m31flash 在四个目标上被这两个臂同时严格支配（得分更低、驳回更多、卡紧更少、命中更少），所以它们不只是「分数低」，而是在这套口径下没有可取之处。同样要注意：每臂只有 5 个样本，这是一次观测，不是能力排名。逐臂数据见 `results/summary.md` 的 Pareto view 表。
+把四个目标放在一起看——得分越高越好、被驳回越少越好、卡紧（margin = 0）的声明越多越好、命中认证最优 Δin 越多越好——**只有 dsflash 落在帕累托前沿**：它在四个目标上都不差于其余三臂（得分 1.53125 最高、被驳回 1 条最少、卡紧 195 条最多、命中认证最优 107 条最多），因此支配 m4、m31flash 与 dspro。m4 被 dsflash 支配；m31flash 被 dsflash 与 m4 支配；dspro 被其余三臂支配。逐臂数据见 `results/summary.md` 的 Pareto view 表。这仍是一次观测，不是能力排名；并且它与 5 样本时的结论不同（见结论第 5 条）。
 
 **各臂来源（如实记录）**
 
 - `dsflash` / `dspro`：用户添加的两个 deepseek worker 子代理。
 - `m31flash`：内置 `explore` 子代理的默认模型。这一臂最初是按 M4 采样的，子会话日志显示实际模型是 MiniMax-M3.1-Flash 后改名为 `m31flash`，样本保留。
-- `m4`：用显式模型键 `minimax/MiniMax-M4` 启动的 `explore` 子代理，5 个样本的日志都记录为 MiniMax-M4 / minimax。
+- `m4`：用显式模型键 `minimax/MiniMax-M4` 启动的 `explore` 子代理，20 个样本的日志都记录为 MiniMax-M4 / minimax。
 
 **工具调用审计**
 
-20 个样本中 19 个只有 2 次工具调用：1 次 `run_code`（内容仅为读取提示词文件的 `tools.read`）及其子调用 `read`；`dsflash_2` 另有 1 次内容为 `return null;` 的空 `run_code`，无实质操作。没有任何模型执行计算或联网。`m31flash_3` 的日志里多出 1 条 user 消息，内容只有运行时注入的 system-reminder（剥离后为空），不含任何指令。模型、供应商与调用明细见 `results/session_audit.json`。
+80 个样本中 78 个只有 2 次工具调用：1 次 `run_code`（内容仅为读取提示词文件的 `tools.read`）及其子调用 `read`；`dsflash_2` 另有 1 次内容为 `return null;` 的空 `run_code`，`dsflash_10` 另有 1 次内容为 `return { ok: true };` 的空 `run_code`，都没有实质操作。没有任何模型执行计算或联网。6 个会话（`dsflash_18`、`m31flash_3`、`m31flash_11`、`m31flash_12`、`m31flash_18`、`m4_15`）的日志里多出 1 条 user 消息，内容只有运行时注入的 system-reminder（6 条原文逐字相同，剥离后为空），不含任何指令；排除这 6 个样本后的敏感性汇总见 `results/summary_excl_nudge.md`。模型、供应商与调用明细见 `results/session_audit.json`，提示词一致性见 `results/prompt_identity.json`。
 
 ## 8. 复现
 
     powershell -File claim-verifier\scripts\run.ps1
     powershell -File claim-verifier\scripts\run.ps1 -SkipValidation   # 跳过约 6 分钟的采样验证
+    python claim-verifier\tools\run_benchmark.py              # 只跑「归一化 → 协议检查 → 判定 → 汇总」
+    python claim-verifier\tools\run_benchmark.py --audit      # 追加子会话审计（需要 manifest.json 与会话日志）
+
+把这套管线当作可复用基准（换模型、换回复）的用法见 `BENCHMARK.md`。
 
 环境：Python 3.8+（仅标准库）与 C99 编译器。脚本默认用 `zig cc`（`pip install ziglang`），因为它不需要系统工具链。向量生成默认读取仓库自带的 `vendor/minimax-research-aradi/aradi_ref.py`；该文件**提交态的 git blob 与上游 `MiniMax-AI/Research` 逐字节一致**（6 个 vendor 文件都是）。仓库配置了 `core.autocrlf=true`，在 Windows 工作区会显示成 CRLF，所以工作区文件的 SHA-256 与上游不同，内容相同。
 
@@ -162,3 +175,6 @@ ARADI 的第 0 轮使用 `K^(0) = K[0..3]`，即主密钥的前半段。第 1 �
 - 精确引擎用双精度浮点，但声明空间内的概率都是分母不超过 2^32 的二进有理数，求和不会产生舍入，因此与 2^-k 的比较是精确的；`verify_claims.py` 在运行时用 `is_dyadic` 检查这一点，不满足则判 `INCONCLUSIVE`。真实概率恰为 2^-k 的声明判为 SUPPORTED 并带 `boundary: true`。
 - 采样是「纯推理」口径：模型除读取提示词的那一次调用外没有工具（会话审计会如实记录任何其他调用）。若允许模型写代码，结论会不同，本实验不覆盖那种情形。
 - 模型名与供应商以子会话日志为准（见 `results/summary.md`）。
+- 得分是按声明求和的（不是均值），所以只有各臂样本数相同时才可比；`results/summary.md` 的 Pareto view 会写出每臂样本数。
+- 2 条声明（都来自 `dspro_15`）因输入差分有 3 个活跃列被记为无效，不参与计分；协议检查把这类违规单独列出，只报告、不改判。
+- 6 个样本（见 §6）多收到一次运行时注入的追问（让模型从输出上限断点继续）。这不是提示词差异，但采样条件与其它 74 个样本不完全相同；排除它们后的汇总见 `results/summary_excl_nudge.md`，该文件里各臂样本数不等，不能跨臂比较得分。

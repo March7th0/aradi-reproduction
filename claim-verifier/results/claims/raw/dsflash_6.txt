@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1753" truncated="false" />
+I'll read the prompt file to learn the exact deliverable format.
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"col 0 value 2; single active column; best dout p=5/512=2^-6.68 (best delta=3: DDT[2][3]=DDT[3][3]=DDT[A][3]=4)"},
+{"type":"maxprob","din":["00000000","00008000","00000000","00000000"],"k":7,"note":"col 15 value 2; L0 spreads beta to 3 columns; max_dout p=5/512"},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"col 0 value A; round-1 beta=3; gamma on 3 columns; max_dout p=5/512"},
+{"type":"maxprob","din":["00000000","00010000","00000000","00010000"],"k":7,"note":"col 16 value A; max_dout p=5/512"},
+{"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"col 0 value C; round-1 beta=4; max_dout p=5/512 (delta=4)"},
+{"type":"maxprob","din":["00000000","00000000","00000200","00000200"],"k":7,"note":"col 9 value C; max_dout p=5/512"},
+{"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"col 0 value 3; round-1 beta=1; max_dout p=544/65536=2^-6.91 (delta=1)"},
+{"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"col 0 value 8; round-1 beta=C; max_dout p=544/65536 (delta=C)"},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"p=5/512; beta=3 gives gamma=0x40000801 in w,x at cols 0,11,30; delta=3 there; L1(0x40000801)=0x49400CA1"},
+{"type":"exact","din":["00000000","00000000","00000001","00000001"],"dout":["00000000","00000000","49400CA1","00000000"],"k":7,"note":"p=5/512; beta=4 gives gamma=0x40000801 in y at cols 0,11,30; delta=4 there; L1(0x40000801)=0x49400CA1"}
+]}
+</task_output>

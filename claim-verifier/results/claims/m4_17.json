@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00100000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Single active column 20, value 2 (x bit). DDT row 2; best d2 is 3 on the three L0-image columns; p = 40/4096 > 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "80000000",
+    "00000000",
+    "80000000"
+   ],
+   "k": 7,
+   "note": "Single active column 31, value A (x,z bits). Row A equals row 2; best d2 is 3 on the three L0-image columns; p = 40/4096."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00010000",
+    "00010000"
+   ],
+   "k": 7,
+   "note": "Single active column 16, value C (y,z bits). Best d2 is 4 on the three L0-image columns; p = 40/4096."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "80000000",
+    "80000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Single active column 31, value 3 (w,x bits). Best d2 is 1 on the three L0-image columns; p = 34/4096."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000800"
+   ],
+   "k": 7,
+   "note": "Single active column 11, value 8 (z bit). Best d2 is C on the three L0-image columns; p = 34/4096."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "01000000",
+    "01000000",
+    "01000000"
+   ],
+   "k": 7,
+   "note": "Single active column 24, value E (x,y,z bits). Best d2 is D on the three L0-image columns; p = 33/4096."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000080",
+    "00000080",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Single active column 7, value 6 (x,y bits). Best d2 is 4 on the three L0-image columns; p = 32/4096 = 2^-7 exactly."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000008",
+    "00000000",
+    "00000000",
+    "00000008"
+   ],
+   "k": 8,
+   "note": "Single active column 3, value 9 (w,z bits). Best d2 is 6 on the three L0-image columns; p = 27/4096 > 2^-8."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "L0 sends column 0 to columns 0, 11, 30; d2 = 3 on each; dout = L1(d2). p = 16/4096 + 16/4096 + 8/4096 = 40/4096 > 2^-7."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000020",
+    "00000000",
+    "00000020"
+   ],
+   "dout": [
+    "28099421",
+    "00000000",
+    "28099421",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "L0 sends column 5 to columns 0, 5, 19; d2 = 3 on each; dout = L1(d2). DDT row A equals row 2, so p = 40/4096 > 2^-7."
+  }
+ ]
+}

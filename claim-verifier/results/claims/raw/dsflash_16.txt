@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="2066" truncated="false" />
+I'll read the prompt file and follow its instructions exactly.
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"a=2 x-bit col0: b=2 and b=3 (4/16 each) both allow delta2=3 at the three spread columns (DDT[2][3]=DDT[3][3]=4); p=2^-7+2^-9"},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"a=A (x+z bits) col0: b=2,b=3 (4/16) and b=A (2/16) all allow delta2=3; p=2^-7+2^-9=1.25*2^-7"},
+{"type":"maxprob","din":["00000000","00000000","00000020","00000020"],"k":7,"note":"a=C (y+z bits) col5: b=4 and b=C (4/16), plus b=6 (2/16), all allow delta2=4; p=1.25*2^-7"},
+{"type":"maxprob","din":["00000004","00000004","00000000","00000000"],"k":7,"note":"a=3 (w+x bits) col2: b=1 and b=3 (4/16 each) merge at delta2=1 since DDT[1][1]=DDT[3][1]=4; p=2^-7+2^-11"},
+{"type":"maxprob","din":["00000000","00000000","00000000","80000000"],"k":7,"note":"a=8 z-bit col31: b=8 and b=C (4/16) merge at delta2=C since DDT[8][C]=DDT[C][C]=4; p=2^-7+2^-11"},
+{"type":"maxprob","din":["00000000","00080001","00000000","00000000"],"k":7,"note":"two x-bit cols 0 and 19 (a=2): L0 cancellation leaves two columns; (b1,b2)=(2,2) and (3,3) each give 2^-8 at delta2=3; p=2^-7+2^-10"},
+{"type":"maxprob","din":["00000000","00000000","00080001","00080001"],"k":7,"note":"two a=C columns 0 and 19: L0 cancellation leaves two columns; (4,4) and (C,C) each give 2^-8 at delta2=4; p=2^-7+2^-10"},
+{"type":"maxprob","din":["00000000","00000400","00000000","00000000"],"k":7,"note":"a=2 x-bit col10: b=2 and b=3 (4/16) merge at delta2=3, b=A adds 2^-9; p=1.25*2^-7"},
+{"type":"exact","din":["00000000","00000008","00000000","00000000"],"dout":["4A026508","4A026508","00000000","00000000"],"k":7,"note":"a=2 col3: b=2,3,A give delta2=3 at cols 3,14,17; L1(0x00024008)=0x4A026508; p=1.25*2^-7"},
+{"type":"exact","din":["00000000","00000000","00000001","00000001"],"dout":["00000000","00000000","49400CA1","00000000"],"k":7,"note":"a=C col0: b=4,C,6 give delta2=4 at cols 0,11,30; L1(0x40000801)=0x49400CA1; p=1.25*2^-7"}
+]}
+</task_output>

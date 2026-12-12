@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="2126" truncated="false" />
+I'll read the prompt file first.
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"Single active column 0 (x bit). L0 maps it to cols 0,11,30 with the same column pattern; converging trails give p=640/65536 for a suitable dout."},
+{"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"Column 0 pattern 3 (w and x bits). Trails via d1 patterns 1,3,5 with output pattern 1 sum to 544/65536."},
+{"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"Column 0 pattern 8 (z bit). Trails via d1 patterns 8,C plus 9 with output pattern C sum to 544/65536."},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"Column 0 pattern A (x and z bits). Trails via d1 patterns 2,3,A with output pattern 3 sum to 640/65536."},
+{"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"Column 0 pattern C (y and z bits). Trails via d1 patterns 4,6,C with output pattern 4 sum to 640/65536."},
+{"type":"maxprob","din":["00000000","00000001","00000001","00000001"],"k":7,"note":"Column 0 pattern E (x,y,z bits). Trails via d1 patterns 4 and 8 with output pattern D sum to 528/65536."},
+{"type":"maxprob","din":["00000000","00000002","00000000","00000002"],"k":7,"note":"Column 1 pattern A. Same DDT structure as column 0; p=640/65536 at the corresponding dout."},
+{"type":"maxprob","din":["00000000","00080001","00000000","00000000"],"k":7,"note":"Two active columns 0 and 19 (x bits). This 2-column difference is a fixed point of L0, so d2 keeps 2 columns; converged trails give 576/65536."},
+{"type":"exact","din":["00000000","00000002","00000000","00000000"],"dout":["92801942","92801942","00000000","00000000"],"k":7,"note":"Column 1, x bit. d1 patterns 2,3,A all map through L0 to cols 1,12,31 and round 2 to pattern 3; total p=640/65536."},
+{"type":"exact","din":["00000000","00000000","00000002","00000002"],"dout":["00000000","00000000","92801942","92801942"],"k":7,"note":"Column 1, y+z bits. d1 patterns 4,6,C all give d3 pattern 4 at cols 1,12,31; total p=640/65536."}
+]}
+</task_output>

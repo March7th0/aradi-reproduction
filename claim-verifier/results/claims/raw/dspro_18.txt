@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1747" truncated="false" />
+{"claims":[
+  {"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"single active column value 2 (x word, col 0); max p over dout = 640/2^16 via round-1 b=2/3 and c=(3,3,3)"},
+  {"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"single active column value 3 (col 0); max p = 544/2^16 via c=(1,1,1)"},
+  {"type":"maxprob","din":["00000000","00000001","00000001","00000000"],"k":7,"note":"single active column value 6 (col 0); max p = 512/2^16 = 2^-7 via c=(4,4,4)"},
+  {"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"single active column value 8 (z word, col 0); max p = 544/2^16 via c=(C,C,C)"},
+  {"type":"maxprob","din":["00000000","00000002","00000000","00000002"],"k":7,"note":"single active column value A (col 1); max p = 640/2^16 via c=(3,3,3)"},
+  {"type":"maxprob","din":["00000000","00000000","00000004","00000004"],"k":7,"note":"single active column value C (col 2); max p = 640/2^16 via c=(4,4,4)"},
+  {"type":"maxprob","din":["00000000","00000008","00000008","00000008"],"k":7,"note":"single active column value E (col 3); max p = 560/2^16 via c=(C,C,C)"},
+  {"type":"maxprob","din":["00000000","00100000","00000000","00000000"],"k":7,"note":"single active column value 2 (col 20); max p = 640/2^16"},
+  {"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"paths b'=2,3,A into c-state (3,3,3) at L0-spread cols 0,11,30; p = 640/2^16"},
+  {"type":"exact","din":["00000000","00000000","00000000","00000001"],"dout":["00000000","00000000","49400CA1","49400CA1"],"k":7,"note":"paths b'=8,9,C into c-state (C,C,C) at L0-spread cols 0,11,30; p = 544/2^16"}
+]}
+</task_output>

@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column value 2 at column 0 of word x; max over dout is 41/4096 via e2=(3,3,3)"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 3 at column 0; max is 17/2048 via e2 triple in {1,5}"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "value 4 at column 0 of word y; max is 25/4096 via e2=(4,4,4)"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "value 8 at column 0 of word z; max is 17/2048 via e2=(C,C,C)"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000002",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "value 1 at column 1 of word w; max is 320/65536 via e2 in {1,5}"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000400",
+    "00000400",
+    "00000000",
+    "00000400"
+   ],
+   "k": 7,
+   "note": "value B at column 10; max is 33/4096 via e2=(3,3,3)"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 6 at column 0; max is 2^-7 via e2=(4,4,4)"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 8,
+   "note": "value 9 at column 0; max is 27/4096 via e2=(6,6,6)"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "p = 41/4096, paths b in {2,3,A,B} with e2=(3,3,3)"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "p = 17/2048, paths b in {1,3,5} with e2=(1,1,1)"
+  }
+ ]
+}

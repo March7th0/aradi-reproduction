@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (col 0, value 2). L0 maps bit 0 to cols {0,11,30}; dout value 3 in each gives 4^4+4^4+2*4^3=640/65536=2^-6.68."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "1 active column (col 0, value A). DDT row A equals row 2; same 3-column image; dout value 3 in each gives 640/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "1 active column (col 0, value C). L0 image cols {0,11,30}; dout value 4 in each: 4^4+2*4^3+4^4=640/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (col 0, value 3). dout value 1 in cols {0,11,30}: 4^4+4^4+4*2^3=544/65536=2^-6.91."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000020"
+   ],
+   "k": 7,
+   "note": "1 active column (col 5, value 8). L0 maps bit 5 to cols {5,16,19}; dout value C in each: 4^4+4*2^3+4^4=544/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (col 0, value 6). dout value 4 in cols {0,11,30}: 4^4+2*4^3+2*4^3=512/65536=2^-7 exactly."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00001000",
+    "00001000",
+    "00001000"
+   ],
+   "k": 7,
+   "note": "1 active column (col 12, value E). L0 maps bit 12 to cols {7,12,26}; dout value 4 in each: 4^4+2*4^3+2*4^3=512/65536."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00080001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "2 active cols 0 and 19, value 2 each; word 0x00080001 is a fixed point of L0, so 2 columns stay active; dout value 3 in both: 576/65536."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "00000000",
+    "49400ca1",
+    "49400ca1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Round-2 S-box output 3 in cols 0,11,30; L1(0x40000801)=0x49400ca1 in x,y. p=(4^4+4^4+2*4^3)/16^4=640/65536."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00080001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "00000000",
+    "28081401",
+    "28081401",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "L0-fixed word keeps cols 0,19 active; round-2 output 3 in both; L1(0x00080001)=0x28081401 in x,y. p=576/65536."
+  }
+ ]
+}

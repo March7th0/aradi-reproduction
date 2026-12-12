@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "1 active column (col0, diff C). S-box->D=3 (4/16), L0 spreads to 3 cols, each DDT row max 4/16: 2^-2*(2^-2)^3=2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (col0, diff 3). Best round-0 out diffs 3 and 6 (4/16 each), L0 -> 3 active cols, row max 4/16: 2^-2*(2^-2)^3=2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 8,
+   "note": "1 active column (col0, diff 8). Round-0 best diff 1 (4/16); L0 gives 3 active cols with diff 1, row max 4/16: 2^-2*(2^-2)^3=2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active column (col0, diff 1). Round-0 diffs 8 and C (4/16); L0 -> 3 active cols, row max 4/16: >=2^-7, safe bound 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000010",
+    "00000000",
+    "00000000",
+    "00000010"
+   ],
+   "k": 7,
+   "note": "1 active column (col4, diff 9). Round-0 diffs 3 and 6 (4/16); L0 -> 3 active cols (11,26,30) with same diff, row max 4/16: 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000100",
+    "00000100",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active column (col8, diff 6). Round-0 diffs 4 and 9 (4/16); L0 -> 3 active cols with diff 4 or 9, row max 4/16: 2^-7 achieved, safe 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00001000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "1 active column (col12, diff 2). Round-0 diff 4 (4/16); L0 -> 3 active cols diff 4, row max 4/16: 2^-8."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000003",
+    "00000003"
+   ],
+   "k": 16,
+   "note": "2 active columns (col0,col1, diff C each). Both rounds: 2^-2*2^-2 per input col, L0 -> 6 active cols, each 2^-2: 2^-16."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "41000CE1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "diff C at col0; round-0 diffs 3 and 6 give 3 active cols (0,11,30) diff 3 resp 6; S-box out diff 4 each (4/16). Sum=2^-7."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "41000CE1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "diff 3 at col0; round-0 diffs 3 and 6 (4/16 each) -> 3 active cols (0,11,30); S-box out diff 4 (4/16) each: 2^-7."
+  }
+ ]
+}

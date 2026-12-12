@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column 0 (value 2); trail via L0 image {0,11,30}, value 3 at each, p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column 16 (value 2); L0 image {8,16,27}, value 3, p=5/512"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000020",
+    "00000000",
+    "00000020"
+   ],
+   "dout": [
+    "28099421",
+    "28099421",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 5 value A; L0 image {0,5,19}; d2 value 3; p=sum_b DDT[A][b]/16*(DDT[b][3]/16)^3=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00100000",
+    "00100000"
+   ],
+   "k": 7,
+   "note": "single active column 20 (value C); L0 image {12,20,31}, value 4, p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00080001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "columns 0,19 value 2; L0 cancellation to {0,19}; p=sum_b (DDT[2][b]/16)^2*(DDT[b][3]/16)^2=9/1024"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00400008",
+    "00400008",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "columns 3,22 value 3; L0 cancellation; p=9/1024 with output value 1"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00200004"
+   ],
+   "k": 7,
+   "note": "columns 2,21 value 8; L0 cancellation; p=9/1024 with output value C"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "04000080",
+    "04000080"
+   ],
+   "k": 7,
+   "note": "columns 7,26 value C; L0 cancellation; p=9/1024 with output value 4"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "08000000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "4861A018",
+    "4861A018",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 27 value 2; L0 image {3,22,27}; d2 value 3; p=sum_b DDT[2][b]/16*(DDT[b][3]/16)^3=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000400",
+    "00000000",
+    "00000400"
+   ],
+   "k": 7,
+   "note": "single active column 10 (value A); L0 image {5,10,24}, value 3, p=5/512"
+  }
+ ]
+}

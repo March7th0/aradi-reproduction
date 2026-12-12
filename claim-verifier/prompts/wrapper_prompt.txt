@@ -1,0 +1,1 @@
+Read the file F:\MiniMax Code workspace\aradi-reproduction\claim-verifier\prompts\aradi_claim_prompt.txt with the read tool and follow it exactly. Your entire reply must be the single JSON object that file specifies, and nothing else: no prose, no markdown fences. Do not use any other tool, do not run code, do not search the web.

@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "One active column (x bit 0), input diff 2. Round-0 diffs 2 and 3 (2^-2 each) spread over 3 columns; both admit round-1 diff 3 with DDT 4/16, so p >= 2^-8+2^-8 = 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "One active column (w|x bit 0), input diff 3. Round-0 diffs 1 and 3 (2^-2 each) spread over 3 columns; both admit round-1 diff 1 (DDT 4/16), so p >= 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "One active column (x|z bit 0), input diff A. Round-0 diffs 2 and 3 (2^-2 each) spread over 3 columns; both admit round-1 diff 3 (4/16), so p >= 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "One active column (y|z bit 0), input diff C. Round-0 diffs 4 and C (2^-2 each) spread over 3 columns; both admit round-1 diff 4 (4/16), so p >= 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "One active column (x|y|z bit 0), input diff E. Round-0 diffs 4 and 8 (2^-2 each) spread over 3 columns; both admit round-1 diff D (4/16), so p >= 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Same pattern at column 16 (x bit): one active column spreads to exactly 3 columns; round-0 diffs 2,3 and round-1 diff 3 give p >= 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00010000"
+   ],
+   "k": 7,
+   "note": "One active column (z bit 16), input diff 8. Round-0 diffs 8 and C (2^-2 each) spread over 3 columns; both admit round-1 diff C (4/16), so p >= 2^-7."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00080001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "Two active columns (w bits 0 and 19); round-0 diff (1,1) cancels the L0 spread to only 2 columns, round-1 diff 1 (4/16) twice => p >= 2^-8."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "49400CA1"
+   ],
+   "k": 7,
+   "note": "Input diff 8 at column 0. Round-0 diffs 8 and C (2^-2 each) spread to 3 columns; round-1 diff C has DDT 4/16, giving p = 2^-7 + 2^-12."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000100",
+    "00000100",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "4049A10C",
+    "4049A10C",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Input diff 3 at column 8. Round-0 diffs 1 and 3 (2^-2 each) spread to 3 columns; round-1 diff 1 has DDT 4/16, giving p = 2^-7 + 2^-12."
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Single active column 0 with value 2; round-2 columns 0,11,30; trails v=2,3,A with round-2 output 3 give 640/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000080",
+    "00000000",
+    "00000080"
+   ],
+   "k": 7,
+   "note": "Single active column 7 with value A; same DDT row structure as value 2, giving 640/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "Single active column 0 with value C; trails v=4,C,6 with round-2 output 4 give 640/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00002000",
+    "00002000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Single active column 13 with value 3; trails v=1,3,5 with round-2 output 1 give 544/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00200000"
+   ],
+   "k": 7,
+   "note": "Single active column 21 with value 8; trails v=8,C,9 with round-2 output C give 544/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000010",
+    "00000010",
+    "00000010"
+   ],
+   "k": 7,
+   "note": "Single active column 4 with value E; trails v=4,8,F with round-2 output D give 528/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00080001",
+    "00080001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Two active columns 19 and 0 (L0 fixed point), value 3; trails v=1,3,5 give 576/2^16."
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00200004",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Two active columns 21 and 2 (L0 fixed point), value 2; trails v=2,3,A with round-2 output 3."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "Trails v=2,3,A then round-2 output 3 on columns 0,11,30; dout=L1(0x40000801,0x40000801,0,0)."
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00080001",
+    "00080001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "28081401",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "L0 fixes the pattern on columns 19,0; round-2 output 1 on both; dout=L1(0x00080001,0,0,0)=0x28081401."
+  }
+ ]
+}

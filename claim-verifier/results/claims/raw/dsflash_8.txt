@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1961" truncated="false" />
+I'll read the specified file first.
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"1 active column, v=0x2. Round0 spreads it (via L0) to 3 columns; summing over the 6 possible S-box outputs gives p=640/65536=2^-6.68 at the best dout."},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"1 active column, v=0xA. Same structure, p=640/65536=2^-6.68 (round-1 output v=3 on the three reached columns)."},
+{"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"1 active column, v=0xC. p=640/65536=2^-6.68 with round-1 output v=4 on the three reached columns."},
+{"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"1 active column, v=0x3. p=544/65536=2^-6.91 with round-1 output v=1."},
+{"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"1 active column, v=0x8. p=544/65536=2^-6.91 with round-1 output v=0xC."},
+{"type":"maxprob","din":["00000000","00000001","00000001","00000000"],"k":7,"note":"1 active column, v=0x6. p=512/65536=2^-7 exactly (sum of three round-0 branches)."},
+{"type":"maxprob","din":["00000000","00000001","00000001","00000001"],"k":7,"note":"1 active column, v=0xE. p=512/65536=2^-7 exactly."},
+{"type":"maxprob","din":["00000001","00000000","00000000","00000001"],"k":8,"note":"1 active column, v=0x9. p=432/65536=2^-7.59."},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"p=640/65536=0.009766. L0 maps column 0 to columns {0,11,30}; round-1 S-box output v=3 there; L1(0x40000801)=0x49400CA1 in w and x."},
+{"type":"exact","din":["00000000","00000000","00000001","00000001"],"dout":["00000000","00000000","49400CA1","00000000"],"k":7,"note":"p=640/65536=0.009766. Column 0 (v=0xC) goes to {0,11,30}; round-1 S-box output v=4 there; y-word becomes L1(0x40000801)=0x49400CA1."}
+]}
+</task_output>

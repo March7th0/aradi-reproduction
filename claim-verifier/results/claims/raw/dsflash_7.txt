@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="2149" truncated="false" />
+{"claims":[
+{"type":"maxprob","din":["00000000","00000004","00000000","00000000"],"k":7,"note":"Single active column, nibble 2 at bit 2. Two-round differential: second round acts on 3 columns (0,11,30) with equal nibble; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000008","00000000","00000008"],"k":7,"note":"Single active column, nibble A at bit 3. Intermediate difference hits columns 3,14,17; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000000","00000010","00000010"],"k":7,"note":"Single active column, nibble C at bit 4. Intermediate difference hits columns 4,15,18; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000020","00000000","00000000"],"k":7,"note":"Single active column, nibble 2 at bit 5. Intermediate difference hits columns 5,16,19; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000040","00000000","00000040"],"k":7,"note":"Single active column, nibble A at bit 6. Intermediate difference hits columns 6,17,20; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000000","00000080","00000080"],"k":7,"note":"Single active column, nibble C at bit 7. Intermediate difference hits columns 7,18,21; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000100","00000000","00000000"],"k":7,"note":"Single active column, nibble 2 at bit 8. Intermediate difference hits columns 8,19,22; some dout reaches p=5/512."},
+{"type":"maxprob","din":["00000000","00000200","00000000","00000200"],"k":7,"note":"Single active column, nibble A at bit 9. Intermediate difference hits columns 9,20,23; some dout reaches p=5/512."},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"L0 maps column 0 to columns 0,11,30; choosing C nibble 3 there gives p=5/512 and L1(C) is the stated dout."},
+{"type":"exact","din":["00000000","00000002","00000000","00000000"],"dout":["92801942","92801942","00000000","00000000"],"k":7,"note":"L0 maps column 1 to columns 1,12,31; choosing C nibble 3 there gives p=5/512 and L1(C) is the stated dout."}
+]}
+</task_output>

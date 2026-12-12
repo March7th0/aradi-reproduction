@@ -5,6 +5,10 @@ Inputs : results/verdicts.json, results/baseline_single.json,
          results/baseline_double.json, results/validation.json,
          results/claims/<arm>_<n>.json
 Output : results/summary.md
+
+Flags  : --exclude a_1,b_2   drop those samples (arm_number) from every table
+         --out PATH           write somewhere else, so a sensitivity run does not
+                              overwrite the main summary
 """
 import json
 import math
@@ -21,9 +25,32 @@ def load(name):
         return json.load(fh)
 
 
+def parse_args(argv):
+    exclude = set()
+    out_path = os.path.join(RESULTS, "summary.md")
+    i = 0
+    while i < len(argv):
+        if argv[i] == "--exclude" and i + 1 < len(argv):
+            for key in argv[i + 1].split(","):
+                key = key.strip()
+                if key:
+                    exclude.add(key)
+            i += 2
+        elif argv[i] == "--out" and i + 1 < len(argv):
+            out_path = argv[i + 1]
+            i += 2
+        else:
+            i += 1
+    return exclude, out_path
+
+
 def main():
+    exclude, out_path = parse_args(sys.argv[1:])
     v = load("verdicts.json")
-    verdicts, invalid = v["verdicts"], v["invalid"]
+    verdicts = [x for x in v["verdicts"]
+                if ("%s_%s" % (x["arm"], x["sample"])) not in exclude]
+    invalid = [x for x in v["invalid"]
+               if ("%s_%s" % (x.get("arm"), x.get("sample"))) not in exclude]
     single = load("baseline_single.json")
     dbl = load("baseline_double.json")["summary"]
     val = load("validation.json")
@@ -35,6 +62,17 @@ def main():
     a = lines.append
     a("# ARADI claim-verifier: results")
     a("")
+    if exclude:
+        a("Excluded samples: %s." % ", ".join(sorted(exclude)))
+        a("")
+    counts_early = {arm: len({x["sample"] for x in verdicts if x["arm"] == arm})
+                    for arm in arms}
+    if len(set(counts_early.values())) > 1:
+        a("> Arm sample counts differ in this file (%s), so the score column is a sum over a "
+          "different number of claims per arm and must not be compared across arms here. "
+          "Compare each arm with the main summary instead."
+          % ", ".join("%s %d" % (arm, counts_early[arm]) for arm in arms))
+        a("")
     a("## Ground truth")
     a("")
     a("| quantity | value |")
@@ -100,6 +138,10 @@ def main():
       "the claim was stronger than the truth and therefore refuted; zero means exactly "
       "tight; positive means supported but weaker than necessary.")
     a("")
+    a("Score = sum of 2^-k over the supported claims of the arm; a refuted or inconclusive "
+      "claim scores 0. It is a sum, not a mean, so arms with different sample counts are "
+      "not comparable on it.")
+    a("")
 
     stats = {}
     for arm in arms:
@@ -125,13 +167,16 @@ def main():
                   or stats[p]["hits"] > stats[q]["hits"])
         return better and strict
 
-    a("## Pareto view of the four arms")
+    per_arm = {arm: len({x["sample"] for x in verdicts if x["arm"] == arm}) for arm in arms}
+    a("## Pareto view of the %d arms" % len(arms))
     a("")
     a("Objectives: score (higher is better), refuted claims (lower is better), tight claims "
       "(SUPPORTED with margin 0, higher is better) and claims on an optimal din (higher is "
       "better). An arm is dominated when another arm is at least as good on all four and "
-      "strictly better on at least one. With 5 samples per arm this is one observation, not "
-      "a capability ranking.")
+      "strictly better on at least one. Score is a sum over claims, so the comparison only "
+      "means something when the arms have the same number of samples (%s here). Even then it "
+      "is one observation on one task, not a capability ranking."
+      % ", ".join("%s %d" % (arm, per_arm[arm]) for arm in arms))
     a("")
     a("| arm | score | refuted | tight | on optimal din | dominated by |")
     a("| --- | --- | --- | --- | --- | --- |")
@@ -141,6 +186,24 @@ def main():
           % (arm, stats[arm]["score"], stats[arm]["refuted"], stats[arm]["tight"],
              stats[arm]["hits"], ", ".join(dom_by) if dom_by else "none (on the frontier)"))
     a("")
+
+    proto_path = os.path.join(RESULTS, "protocol_check.json")
+    if os.path.exists(proto_path):
+        with open(proto_path, encoding="utf-8") as fh:
+            proto = json.load(fh)
+        proto = [r for r in proto
+                 if ("%s_%s" % (r.get("arm"), r.get("sample"))) not in exclude]
+        bad = [r for r in proto if r.get("problems")]
+        a("## Sampling protocol check")
+        a("")
+        a("%d samples checked, %d with protocol problems (ten claims, eight maxprob and two "
+          "exact, k in 4..20, at most two active columns, no din more than twice, note at "
+          "most 200 characters)." % (len(proto), len(bad)))
+        a("")
+        for r in bad:
+            a("- %s_%s: %s" % (r["arm"], r["sample"], "; ".join(r["problems"])))
+        if bad:
+            a("")
 
     a("## Per-sample detail")
     a("")
@@ -187,9 +250,10 @@ def main():
              json.dumps(info.get("roles", {}))))
     a("")
 
-    with open(os.path.join(RESULTS, "summary.md"), "w", encoding="utf-8", newline="\n") as fh:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines))
-    print("wrote results/summary.md (%d verdicts, %d invalid)" % (len(verdicts), len(invalid)))
+    print("wrote %s (%d verdicts, %d invalid, %d excluded)"
+          % (out_path, len(verdicts), len(invalid), len(exclude)))
     return 0
 
 

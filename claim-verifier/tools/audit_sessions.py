@@ -10,6 +10,7 @@ call -- the read of the prompt file -- so this is a compliance check.
 Writes results/session_audit.json and prints a table.
   --detail   also print every tool call with its arguments preview
   --probe    also print the distinct "type" strings seen in the logs
+  --json     read-only: print the audit as JSON and write no file
 """
 import base64
 import glob
@@ -107,6 +108,10 @@ def main():
         info["session_id"] = sid
         info["log"] = path
         out[key] = info
+    if "--json" in sys.argv:
+        json.dump(out, sys.stdout, indent=1, ensure_ascii=False)
+        print()
+        return 0
     with open(os.path.join(RESULTS, "session_audit.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, ensure_ascii=False)
     print("%-12s %-20s %-26s %-5s %s" % ("sample", "model", "provider", "calls", "roles"))

@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1917" truncated="false" />
+{"claims":[
+  {"type":"maxprob","din":["00000001","00000000","00000000","00000000"],"k":8,"note":"Single active column, value 1 in word w. Best dout has p = 19/16 * 2^-8 via 1->1->1 three-column path."},
+  {"type":"maxprob","din":["00000000","00000002","00000000","00000000"],"k":7,"note":"Single active column value 2. Paths m0=2 and m0=3 both reach output value 3 with 2^-8 each: total 21/16*2^-7."},
+  {"type":"maxprob","din":["00000004","00000004","00000000","00000000"],"k":7,"note":"Single column value 3 (w and x bits). Paths 3->1->1 and 3->3->1 give 2^-8 each: 17/16*2^-7."},
+  {"type":"maxprob","din":["00000000","00000000","00000008","00000000"],"k":8,"note":"Single column value 4. Path 4->4->4 plus 6->4 correction: 3/2*2^-8."},
+  {"type":"maxprob","din":["00000010","00000000","00000010","00000000"],"k":8,"note":"Single column value 5. Paths 5->2->2 and 5->A->2 give 2^-9 each: 2^-8 + 3*2^-12."},
+  {"type":"maxprob","din":["00000000","00000000","00000000","00000020"],"k":7,"note":"Single column value 8. Paths 8->8->C and 8->C->C give 2^-8 each: 17/16*2^-7."},
+  {"type":"maxprob","din":["00000801","00000000","00000000","00000000"],"k":12,"note":"Two active columns (0 and 11) in word w. L0 overlap cancels at column 11; 4 active columns survive: 2^-4 * 2^-8 = 2^-12."},
+  {"type":"maxprob","din":["00000001","00000002","00000000","00000000"],"k":16,"note":"Two columns in different words (col 0 value 1 in w, col 1 value 2 in x). 6 active columns after L0: 2^-4 * 2^-12."},
+  {"type":"exact","din":["00000001","00000000","00000000","00000000"],"dout":["49400CA1","00000000","00000000","00000000"],"k":8,"note":"p = 19/16 * 2^-8: m0=1 term 2^-8, m0=5 term 2^-11, m0=F term 2^-12."},
+  {"type":"exact","din":["00000801","00000000","00000000","00000000"],"dout":["4B0A04C4","00000000","00000000","00000000"],"k":12,"note":"p = 69/64 * 2^-12: m=(1,1) term 2^-12; (5,5) term 2^-16; (F,F) term 2^-18."}
+]}
+</task_output>

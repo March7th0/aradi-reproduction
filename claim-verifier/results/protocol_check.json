@@ -1,0 +1,645 @@
+[
+ {
+  "arm": "dsflash",
+  "sample": "1",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "10",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "11",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "12",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "13",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "14",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "15",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "16",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "17",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "18",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "19",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "2",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "20",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "3",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "4",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "5",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "6",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "7",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "8",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dsflash",
+  "sample": "9",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "1",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "10",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "11",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "12",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "13",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "14",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "15",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": [
+   "claim 4: din has 3 active columns",
+   "claim 9: din has 3 active columns"
+  ]
+ },
+ {
+  "arm": "dspro",
+  "sample": "16",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "17",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "18",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "19",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "2",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "20",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "3",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "4",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "5",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "6",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "7",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "8",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "dspro",
+  "sample": "9",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "1",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "10",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "11",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "12",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "13",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "14",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "15",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "16",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "17",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "18",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "19",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "2",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "20",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "3",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "4",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "5",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "6",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "7",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "8",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m31flash",
+  "sample": "9",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "1",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "10",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "11",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "12",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "13",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "14",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "15",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "16",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "17",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "18",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "19",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "2",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "20",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "3",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "4",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "5",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "6",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "7",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "8",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ },
+ {
+  "arm": "m4",
+  "sample": "9",
+  "claims": 10,
+  "maxprob": 8,
+  "exact": 2,
+  "problems": []
+ }
+]

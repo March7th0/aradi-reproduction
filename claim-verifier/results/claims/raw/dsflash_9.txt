@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1400" truncated="false" />
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"a=2 at col 0; 2-round max p=640/2^16~2^-6.68"},
+{"type":"maxprob","din":["00000000","00000002","00000000","00000000"],"k":7,"note":"a=2 at col 1; 2-round max p=640/2^16"},
+{"type":"maxprob","din":["00000000","00000004","00000000","00000000"],"k":7,"note":"a=2 at col 2; 2-round max p=640/2^16"},
+{"type":"maxprob","din":["00000000","00000008","00000000","00000000"],"k":7,"note":"a=2 at col 3; 2-round max p=640/2^16"},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"a=A at col 0; 2-round max p=640/2^16"},
+{"type":"maxprob","din":["00000000","00000002","00000000","00000002"],"k":7,"note":"a=A at col 1; 2-round max p=640/2^16"},
+{"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"a=C at col 0; 2-round max p=640/2^16"},
+{"type":"maxprob","din":["00000000","00000000","00000004","00000004"],"k":7,"note":"a=C at col 2; 2-round max p=640/2^16"},
+{"type":"exact","din":["00000000","00000010","00000000","00000000"],"dout":["9404CA10","9404CA10","00000000","00000000"],"k":7,"note":"a=2 col4; c=2,3,A with d2=3 on cols 4,15,18; p=640/2^16"},
+{"type":"exact","din":["00000000","00000020","00000000","00000000"],"dout":["28099421","28099421","00000000","00000000"],"k":7,"note":"a=2 col5; c=2,3,A with d2=3 on cols 0,5,19; p=640/2^16"}
+]}
+</task_output>

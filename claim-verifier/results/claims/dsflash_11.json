@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000002",
+    "00000002"
+   ],
+   "k": 7,
+   "note": "1 active column b=1, v=0xC: L0 sends it to 3 columns; best dout reaches p=640/65536 (about 2^-6.68), >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000004",
+    "00000004"
+   ],
+   "k": 7,
+   "note": "1 active column b=2, v=0xC; intermediate difference has 3 active columns of value 0xC; max p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000008",
+    "00000008"
+   ],
+   "k": 7,
+   "note": "1 active column b=3, v=0xC; 3 active columns after L0; best dout p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000020",
+    "00000020"
+   ],
+   "k": 7,
+   "note": "1 active column b=5, v=0xC; 3 active columns after L0; best dout p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000080",
+    "00000080"
+   ],
+   "k": 7,
+   "note": "1 active column b=7, v=0xC; 3 active columns after L0; best dout p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000800",
+    "00000800"
+   ],
+   "k": 7,
+   "note": "1 active column b=11, v=0xC; 3 active columns after L0; best dout p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00080000",
+    "00080000"
+   ],
+   "k": 7,
+   "note": "1 active column b=19 (high half), v=0xC; L0 spreads to 3 columns; best dout p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "01000000",
+    "01000000"
+   ],
+   "k": 7,
+   "note": "1 active column b=24 (high half), v=0xC; 3 active columns after L0; best dout p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "path c=4: DDT=4 then three columns v=4 give (4/16)^3; plus c=C and c=6 paths; total p=640/65536 >= 2^-7"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00010000",
+    "00010000"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "0C290314",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "same structure at column 16: c=4 then three columns v=4; p=640/65536 >= 2^-7"
+  }
+ ]
+}

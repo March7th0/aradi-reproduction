@@ -49,6 +49,10 @@ Step "normalise the stored model replies"
 python "$root\tools\normalize_claims.py"
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
+Step "check the sampling protocol"
+python "$root\tools\check_protocol.py"
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
 Step "verify the model claims"
 python "$root\tools\verify_claims.py"
 if ($LASTEXITCODE -ne 0) { exit 1 }

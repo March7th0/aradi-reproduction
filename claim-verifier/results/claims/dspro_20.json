@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "single active column value 1; trail 1->1 then three columns 1->1 gives (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00008000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "column 15 value 2; trail 2->2->2, (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "column 0 value 4; trail 4->4->4, (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "80000000"
+   ],
+   "k": 8,
+   "note": "column 31 value 8; trail 8->8->8, (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "column 0 value 3; trail 3->3->3, (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00008000",
+    "00008000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "column 15 value 6; trail 6->4 then three columns 4->4, (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00001000",
+    "00001000"
+   ],
+   "k": 8,
+   "note": "column 12 value C; trail C->C->C, (4/16)^4 = 2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000021",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 12,
+   "note": "columns 0 and 5 with value 1; L0 outputs cancel at column 0 leaving four active columns in round 2: (4/16)^2*(4/16)^4 = 2^-12"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400ca1",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "dominant trail 1->1 at col 0 then cols 0,11,30 each 1->1; dout = L1 image; p = 2^-8 plus collisions"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00008000",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "00000000",
+    "24a08650",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "dominant trail 2->2 at col 15 then cols 15,10,29 each 2->2; dout = L1 image; p = 2^-8 plus collisions"
+  }
+ ]
+}

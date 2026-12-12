@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column, a=C; trail b=4,6,C with c=4,4,4 gives p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column, a=2; trail b=2,3,A with c=3,3,3 gives p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column, a=A; trail b=2,3,A with c=3,3,3 gives p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active column, a=3; trail b=1,3,5 with c=1,1,1 gives p=17/2048"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active column, a=8; trail b=8,9,C,D with c=C,C,C gives p=9/1024"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 8,
+   "note": "single active column, a=9; trail b=3,6,9,C with c=6,6,6 gives p=27/4096"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "single active column, a=4; trail b=4,6 with c=4,4,4 gives p=3/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000801",
+    "00000801"
+   ],
+   "k": 11,
+   "note": "two active columns 0 and 11, a=C, cancel at col 11; c=4,4,4,4 gives p=9/16384"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "p=5/512 exactly, via b=4,6,C and c=4,4,4"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "p=17/2048 exactly, via b=1,3,5 and c=1,1,1"
+  }
+ ]
+}

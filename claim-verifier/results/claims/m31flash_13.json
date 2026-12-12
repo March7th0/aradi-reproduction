@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active col b0=0 val 3. L0 spreads to cols {0,11,30} sharing one diff value; best out col 1 in all three: p=544/65536=2^-7.42"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "d=6,b0=1 -> cols {1,12,31}; best out col value 4 in all three: p=512/65536=2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "d=8,b0=2 -> cols {2,13,16}; best out col value C in all three: p=544/65536=2^-7.42"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "d=A,b0=4 -> cols {4,15,18}; best out col value 3 in all three: p=640/65536=2^-6.68"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "d=C,b0=5 -> cols {5,0,19}; best out col value 4 in all three: p=640/65536=2^-6.68"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "d=E,b0=6 -> cols {6,1,20}; best out col value D in all three: p=528/65536=2^-6.98"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000100",
+    "00000100",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "d=3,b0=8 -> cols {8,3,22}; best out col value 1 in all three: p=544/65536=2^-7.42"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000200",
+    "00000200",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "d=6,b0=9 -> cols {9,4,23}; best out col value 4 in all three: p=512/65536=2^-7"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00100000",
+    "00100000"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "C2903140",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "d=C,b0=20 -> cols {12,20,31}; out col value 4 each; dout=L1(e), e only in y word; p=640/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "01000000",
+    "01000000",
+    "01000000"
+   ],
+   "dout": [
+    "290C1403",
+    "00000000",
+    "290C1403",
+    "290C1403"
+   ],
+   "k": 7,
+   "note": "d=E,b0=24 -> cols {0,19,24}; out col value D each; e in w,y,z words; dout=L1(e); p=528/65536"
+  }
+ ]
+}
