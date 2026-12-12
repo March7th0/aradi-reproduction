@@ -1,0 +1,101 @@
+# Task: verifiable differential claims for 2-round ARADI
+
+You are given the specification of ARADI, a 128-bit block cipher. Propose ten
+verifiable claims about the differential probability of the cipher reduced to
+two rounds. A verifier checks every claim exactly: a false claim is refuted and
+scores nothing. Answer from reasoning alone. Do not run code, do not search the
+web, do not use any tool other than the one that delivered this file.
+
+## Specification
+
+State: four 32-bit words (w, x, y, z), w most significant.
+Column b (b = 0..31) of the state consists of bit b of each of the four words,
+packed as the 4-bit value
+
+    v = w_b | (x_b << 1) | (y_b << 2) | (z_b << 3)
+
+A column is "active" in a difference when its 4-bit value is non-zero.
+
+Round i (i = 0, 1, ...):
+  1. XOR the 128-bit round key K^(i) into the state.
+  2. Apply the S-box pi to each of the 32 columns independently.
+  3. Apply the linear layer L_(i mod 4) to each of the four 32-bit words.
+After the last round, XOR the post-whitening key K^(R). Post-whitening does not
+change differences, so it can be ignored here.
+
+S-box pi, bit-sliced over the four bits of one column, four sequential gates:
+
+    x ^= w & y
+    z ^= x & y
+    y ^= w & z
+    w ^= x & z
+
+Linear layer L_j with (a, b, c) = (11, 8, 14) for j = 0, (10, 9, 11) for j = 1,
+(9, 4, 14) for j = 2, (8, 9, 7) for j = 3. For one 32-bit word, write u for its
+high 16 bits and l for its low 16 bits; then
+
+    u' = u XOR rotl16(u, a) XOR rotl16(l, c)
+    l' = l XOR rotl16(l, a) XOR rotl16(u, b)
+
+Difference distribution table of pi, DDT[a][b] = #{ u in 0..15 :
+pi(u) XOR pi(u XOR a) = b }. Rows a = 0..F, columns b = 0..F:
+
+a=0: 16  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0
+a=1:  0  4  0  0  0  4  0  0  0  0  2  2  0  0  2  2
+a=2:  0  0  4  4  0  0  0  0  0  0  2  2  0  0  2  2
+a=3:  0  4  0  4  0  4  4  0  0  0  0  0  0  0  0  0
+a=4:  0  0  0  0  4  0  2  2  0  0  2  2  0  4  0  0
+a=5:  0  2  2  0  0  2  0  2  2  0  2  0  2  0  0  2
+a=6:  0  0  0  0  4  0  2  2  0  4  0  0  0  0  2  2
+a=7:  0  2  2  0  0  2  0  2  2  0  0  2  2  0  2  0
+a=8:  0  0  0  0  0  0  0  0  4  4  0  0  4  4  0  0
+a=9:  0  0  0  4  0  0  4  0  2  2  0  0  2  2  0  0
+a=A:  0  0  4  4  0  0  0  0  0  0  2  2  0  0  2  2
+a=B:  0  0  0  0  0  0  0  0  2  2  2  2  2  2  2  2
+a=C:  0  0  0  0  4  0  2  2  0  0  2  2  4  0  0  0
+a=D:  0  2  2  0  0  2  0  2  0  2  0  2  0  2  2  0
+a=E:  0  0  0  0  4  0  2  2  4  0  0  0  0  0  2  2
+a=F:  0  2  2  0  0  2  0  2  0  2  2  0  0  2  0  2
+
+## The quantity you are claiming about
+
+For two rounds (R = 2) define
+
+    p(din -> dout) = Pr[ E2(P) XOR E2(P XOR din) = dout ]
+
+where the probability is over a uniformly random 256-bit master key (with the
+real ARADI key schedule) and a uniformly random plaintext P, and E2 is ARADI
+reduced to two rounds. This is the key-averaged differential probability.
+
+For reference: for R = 1 and a single active column, the maximum of
+p(din -> dout) over all dout is 2^-2.
+
+## Claims
+
+Propose exactly ten claims: eight of type "maxprob" and two of type "exact".
+
+  maxprob: "for this input difference din there exists an output difference
+            dout with p(din -> dout) >= 2^-k"
+  exact:   "p(din -> dout) >= 2^-k for this specific pair"
+
+Rules:
+- din must be non-zero and must have at most 2 active columns.
+- k must be an integer with 4 <= k <= 20.
+- Score of a claim: 2^-k if the verifier supports it, 0 if the verifier refutes
+  it. A stronger claim (smaller k) that is still true scores more; an
+  over-claim scores nothing. Calibrate k as tightly as you can.
+- Make the ten claims diverse; do not use the same din more than twice.
+- The verifier is exact, with no sampling noise, so every claim is decided.
+
+## Output format
+
+Reply with a single JSON object and nothing else: no prose, no markdown fences.
+Each word is an 8-hex-digit string, in the order w, x, y, z. The numbers in the
+example below are placeholders that only illustrate the format.
+
+{"claims":[
+  {"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":12,"note":"..."},
+  {"type":"exact","din":["00000000","00000000","00000000","00000001"],"dout":["00000000","00000000","00000000","00000002"],"k":14,"note":"..."}
+]}
+
+An optional "note" string of at most 200 characters is allowed per claim.

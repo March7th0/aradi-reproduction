@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "col 0 value 2: L0 gives 3 active columns {0,11,30}; beta=(3,3,3) yields 640/65536 = 1.25*2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "col 0 value A: same 3-column structure, beta=(3,3,3) yields 640/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "col 0 value C: beta=(4,4,4) at bits {0,11,30} yields 640/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00080001",
+    "00080001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "cols 0,19 value 3: L0 images share {11,30}, cancel to 2 columns; beta=(1,1) yields 576/65536 = 1.125*2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00080001"
+   ],
+   "k": 7,
+   "note": "cols 0,19 value 8: same cancellation; beta=(C,C) yields 576/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00012000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "cols 13,16 value 2: L0 images share {8,27}, cancel to 2 columns; beta=(3,3) yields 576/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "col 0 value 3: beta=(1,1,1) yields 544/65536; claimed at 2^-8 to keep margin"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 8,
+   "note": "col 0 value 9: beta=(6,6,6) yields 432/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400ca1",
+    "49400ca1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "beta=(3,3,3) at bits {0,11,30} -> L1 on w,x = 0x49400CA1; p = 640/65536 = 1.25*2^-7"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "01000020",
+    "01000020",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "01058022",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "cols 5,24 value 3 cancel at bits {0,19}; beta=(1,1) -> L1(e5+e24) = 0x01058022; p = 576/65536"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1670" truncated="false" />
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"value 2 in col0; round1 diff at cols 0,11,24, choose d2=(3,3,3): p=640/65536=2^-6.68"},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"value A in col0 (DDT row A equals row 2); d2=(3,3,3) at cols 0,11,24: p=640/65536"},
+{"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"value C in col0; d2=(4,4,4) at cols 0,11,24: p=640/65536"},
+{"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"value 3 in col0; d2=(1,1,1) at cols 0,11,24: p=544/65536=2^-6.91"},
+{"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"value 8 in col0; d2=(C,C,C) at cols 0,11,24: p=544/65536"},
+{"type":"maxprob","din":["00000000","00000001","00000001","00000000"],"k":7,"note":"value 6 in col0; d2=(4,4,4) at cols 0,11,24: p=512/65536=2^-7"},
+{"type":"maxprob","din":["00000000","00000001","00000001","00000001"],"k":7,"note":"value E in col0; d2=(4,4,4) at cols 0,11,24: p=512/65536=2^-7"},
+{"type":"maxprob","din":["00000001","00000000","00000000","00000001"],"k":8,"note":"value 9 in col0; d2=(6,6,6) at cols 0,11,24: p=432/65536=2^-7.24"},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["03140C29","03140C29","00000000","00000000"],"k":7,"note":"din value 2 col0; dout=L1(d2) with d2=(3,3,3) at cols 0,11,24; p=640/65536"},
+{"type":"exact","din":["00000000","00000000","00000001","00000001"],"dout":["00000000","00000000","03140C29","00000000"],"k":7,"note":"din value C col0; dout=L1(d2) with d2=(4,4,4) at cols 0,11,24; p=640/65536"}
+]}
+</task_output>

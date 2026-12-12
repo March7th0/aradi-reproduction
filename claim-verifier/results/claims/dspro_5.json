@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active col 0 value 2; max over dout is 43*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active col 0 value A; DDT row A equals row 2, max 43*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active col 0 value C; best path gamma=(C,C,C), max 36*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "single active col 0 value E; best path gamma=(C,C,C), max 44*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000002",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "single active col 1 value 2; rotation symmetry, max 43*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000200",
+    "00000000",
+    "00000200"
+   ],
+   "k": 7,
+   "note": "single active col 9 value A; rotation symmetry, max 43*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00010000",
+    "00010000"
+   ],
+   "k": 7,
+   "note": "single active col 16 value C (low half); max 36*2^-12 >= 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "01000000",
+    "01000000",
+    "01000000"
+   ],
+   "k": 7,
+   "note": "single active col 24 value E (low half); max 44*2^-12 >= 2^-7"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "51802861",
+    "51802861",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "p=43*2^-12: beta=2,3 give 2^-8 each, beta=A gives 2^-9, B/E/F give 2^-12 each"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "51802861",
+    "51802861"
+   ],
+   "k": 7,
+   "note": "p=44*2^-12: beta=4,8 give 2^-8 each, beta=C gives 2^-9, 6/7/D/F give 2^-12 each"
+  }
+ ]
+}

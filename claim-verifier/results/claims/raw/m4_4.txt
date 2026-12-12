@@ -1,0 +1,12 @@
+{"claims":[
+{"type":"maxprob","din":["00000000","00000008","00000000","00000000"],"k":7,"note":"Column 3, value 2 (x). L0 spreads it to 3 columns; v' in {2,3,A,B,E,F}; Delta3=(3,3,3) gives 4*64+4*64+2*64=640 over 16^4 > 2^-7."},
+{"type":"maxprob","din":["00000080","00000080","00000000","00000000"],"k":7,"note":"Column 7, value 3 (w,x). v' in {1,3,5,6}; Delta3=(1,1,1) gives 4*64+4*64+4*8=544 over 16^4 > 2^-7."},
+{"type":"maxprob","din":["00000000","00001000","00001000","00000000"],"k":7,"note":"Column 12, value 6 (x,y). v' in {4,6,7,9,E,F}; Delta3=(4,4,4) gives 4*64+2*64+2*64=512 over 16^4, exactly 2^-7."},
+{"type":"maxprob","din":["00000000","00000000","00000000","00100000"],"k":7,"note":"Column 20, value 8 (z). v' in {8,9,C,D}; Delta3=(C,C,C) gives 4*64+4*8+4*64=544 over 16^4 > 2^-7."},
+{"type":"maxprob","din":["00000000","01000000","00000000","01000000"],"k":7,"note":"Column 24, value A (x,z). DDT row A equals row 2, so Delta3=(3,3,3) gives 640 over 16^4 > 2^-7."},
+{"type":"maxprob","din":["00000000","00000000","10000000","10000000"],"k":7,"note":"Column 28, value C (y,z). v' in {4,6,7,A,B,C}; Delta3=(4,4,4) gives 4*64+2*64+4*64=640 over 16^4 > 2^-7."},
+{"type":"maxprob","din":["00000000","80000000","80000000","80000000"],"k":7,"note":"Column 31, value E (x,y,z). v' in {4,6,7,8,E,F}; Delta3=(D,D,D) gives 4*64+4*64+2*8=528 over 16^4 > 2^-7."},
+{"type":"maxprob","din":["00000000","00000000","00000004","00000000"],"k":8,"note":"Column 2, value 4 (y). v' in {4,6,7,A,B,D}; Delta3=(4,4,4) gives 4*64+2*64=384 over 16^4 > 2^-8."},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"L0 spreads column 0 to bits {0,11,30}; Delta3 has value 3 there; L1 maps 0x40000801 to 0x49400CA1; p=640/16^4."},
+{"type":"exact","din":["00000000","00000000","00000000","00010000"],"dout":["00000000","00000000","0C290314","0C290314"],"k":7,"note":"L0 spreads column 16 to bits {8,16,27}; Delta3 has value C there; L1 maps 0x08010100 to 0x0C290314; p=544/16^4."}
+]}

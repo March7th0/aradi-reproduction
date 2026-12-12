@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1581" truncated="false" />
+{"claims":[
+{"type":"maxprob","din":["00000000","00000008","00000000","00000000"],"k":7,"note":"1 active column, value 2; L0 spreads it to 3 active columns of value b; best dout p=2^-7+2^-9"},
+{"type":"maxprob","din":["00000000","00000040","00000000","00000040"],"k":7,"note":"1 active column, value A; best dout p=2^-7+2^-9"},
+{"type":"maxprob","din":["00000000","00000000","00000800","00000800"],"k":7,"note":"1 active column, value C; best dout p=2^-7+2^-9"},
+{"type":"maxprob","din":["00004000","00004000","00000000","00000000"],"k":7,"note":"1 active column, value 3; best dout p=2^-7+2^-11"},
+{"type":"maxprob","din":["00000000","00000000","00000000","00020000"],"k":7,"note":"1 active column, value 8; best dout p=2^-7+2^-11"},
+{"type":"maxprob","din":["00000000","00100000","00100000","00100000"],"k":7,"note":"1 active column, value E; best dout p=2^-7+2^-12"},
+{"type":"maxprob","din":["00000000","00800000","00800000","00000000"],"k":7,"note":"1 active column, value 6; best dout p=2^-7"},
+{"type":"maxprob","din":["08000000","00000000","00000000","08000000"],"k":8,"note":"1 active column, value 9; best dout p=2^-8+2^-9+2^-11+2^-12"},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"col0 value 2; L0 -> active cols 30,0,11; round1 needs c=3 there; p=2^-7+2^-9"},
+{"type":"exact","din":["00000000","00000000","00000000","00010000"],"dout":["00000000","00000000","0C290314","0C290314"],"k":7,"note":"col16 value 8; L0 -> active cols 16,27,8; round1 needs c=C there; p=2^-7+2^-11"}
+]}
+</task_output>

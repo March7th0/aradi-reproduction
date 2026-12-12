@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 0 has value 2; S-box gives beta, L0 makes 3 columns of beta, and round-2 clustering over beta=2,3,A at delta=3 reaches p=10/1024"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "column 0 has value C; three-column spread equals beta=4,C,6 which merge at delta=4, so max p=10/1024"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 0 has value 3; max p=544/65536 with beta=1,3 each at weight 4/16 plus beta=5"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "column 0 has value 8; using delta=C, beta=8 and beta=C each contribute weight 4/16, and beta=9 adds a smaller term, so max p=544/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "column 0 has value E; delta=D gives beta=4 and beta=8 each at weight 4/16 plus beta=F, so max p=528/65536 > 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000080",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 7 has value 2; L0 spreads to columns 7,2,21 and gives the same 10/1024 maximum"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "08000000",
+    "08000000"
+   ],
+   "k": 7,
+   "note": "column 27 has value C; L0 spreads to columns 27,22,3 and the clustering again gives p=10/1024"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00080000",
+    "00080000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "column 19 has value 3; spreads to columns 19,30,11 with max p=544/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "L0 maps column 0 to columns 0,11,30; with d3=(3,3,3) the trails beta=2,3,A give p=256/65536+256/65536+128/65536=10/1024"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "same columns with d3=(4,4,4); trails beta=4,C,6 give p=256/65536+256/65536+128/65536=10/1024"
+  }
+ ]
+}

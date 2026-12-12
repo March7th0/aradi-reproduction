@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 2 at column 0; L0 spreads the column to 3 columns; best dout has p=5/512 > 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "80000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 2 at column 31; same 3-column spread, max p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000020",
+    "00000000",
+    "00000020"
+   ],
+   "k": 7,
+   "note": "value A at column 5; DDT rows 2/A give max p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00800000",
+    "00000000",
+    "00800000"
+   ],
+   "k": 7,
+   "note": "value A at column 23; max p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "k": 7,
+   "note": "value C at column 0; middle value 4 gives max p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00020000",
+    "00020000"
+   ],
+   "k": 7,
+   "note": "value C at column 17; max p=5/512"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000200",
+    "00000200",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 3 at column 9; max p=544/65536 > 2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00004000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 2 at column 14; max p=5/512"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000002",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "92801942",
+    "92801942",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 2 at column 1; rounding-2 value 3 at columns 1,12,31; p=640/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000004",
+    "00000000",
+    "00000004"
+   ],
+   "dout": [
+    "25013284",
+    "25013284",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value A at column 2; second-round value 3 at columns 2,13,16; p=640/65536"
+  }
+ ]
+}

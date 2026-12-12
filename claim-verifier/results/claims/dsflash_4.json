@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000002",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (bit1, value 2/x). max_dout p=640/65536=2^-6.68"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000002",
+    "00000000",
+    "00000002"
+   ],
+   "k": 7,
+   "note": "1 active column (bit1, value 10/x+z). max_dout p=640/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000004",
+    "00000004"
+   ],
+   "k": 7,
+   "note": "1 active column (bit2, value 12/y+z). max_dout p=640/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000008",
+    "00000008",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (bit3, value 3/w+x). max_dout p=544/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "00000010"
+   ],
+   "k": 7,
+   "note": "1 active column (bit4, value 8/z). max_dout p=544/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00010000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "1 active column (bit16, value 2/x). max_dout p=640/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00020000",
+    "00000000",
+    "00020000"
+   ],
+   "k": 7,
+   "note": "1 active column (bit17, value 10/x+z). max_dout p=640/65536"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "80000000",
+    "80000000"
+   ],
+   "k": 7,
+   "note": "1 active column (bit31, value 12/y+z). max_dout p=640/65536"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 2 at bit0; p=5/512 exactly"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000001",
+    "00000001"
+   ],
+   "dout": [
+    "00000000",
+    "00000000",
+    "49400CA1",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "value 12 at bit0; p=5/512 exactly"
+  }
+ ]
+}

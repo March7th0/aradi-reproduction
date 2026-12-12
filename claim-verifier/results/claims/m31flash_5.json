@@ -1,0 +1,126 @@
+{
+ "claims": [
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "col0 x-bit; g=2 path (2^-8) and g=3 path (2^-8) reach the same dout (round-1 out-diff 3 at all 3 active cols); p>=2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000020",
+    "00000020",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "col5 w+x bits; g=1 path (2^-8) and g=3 path (2^-8) share a dout (round-1 out-diff 1 at all 3 active cols); p>=2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000200",
+    "00000200",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "col9 x+y bits; g=4 (2^-8), g=6 (2^-9), g=E (2^-9) all give round-1 out-diff 4 at the 3 active cols; p>=2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00002000",
+    "00002000",
+    "00002000"
+   ],
+   "k": 7,
+   "note": "col13 x+y+z bits; g=4 (2^-8) and g=8 (2^-8) both give round-1 out-diff D at the 3 active cols; p>=2^-7"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00020000",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "col17 w-bit; g=1 (4/16) -> 3 active cols, round-1 out-diff 1 (4/16 each); characteristic 2^-8; p>=2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00200000",
+    "00000000"
+   ],
+   "k": 8,
+   "note": "col21 y-bit; g=4 (4/16) -> 3 active cols, round-1 out-diff 4 (4/16 each); p>=2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "00000000",
+    "00000000",
+    "00000000",
+    "02000000"
+   ],
+   "k": 8,
+   "note": "col25 z-bit; g=8 (4/16) -> 3 active cols, round-1 out-diff 8 (4/16 each); p>=2^-8"
+  },
+  {
+   "type": "maxprob",
+   "din": [
+    "20000000",
+    "20000000",
+    "00000000",
+    "20000000"
+   ],
+   "k": 9,
+   "note": "col29 w+x+z bits; g=8 (2/16) -> 3 active cols, round-1 out-diff 8 (4/16 each); p>=2^-9"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000000",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "49400CA1",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "din: x-bit at col0. dout: L0 puts x-diff at bits 0,11,30; round-1 out-diff 3 there (via g=2 and g=3) -> L1 gives 0x49400CA1 in w and x; p>=2^-7"
+  },
+  {
+   "type": "exact",
+   "din": [
+    "00000001",
+    "00000001",
+    "00000000",
+    "00000000"
+   ],
+   "dout": [
+    "49400CA1",
+    "00000000",
+    "00000000",
+    "00000000"
+   ],
+   "k": 7,
+   "note": "din: w+x bits at col0. dout: round-1 out-diff 1 at cols 0,11,30 (w only, via g=1 and g=3) -> L1 gives w=0x49400CA1; p>=2^-7"
+  }
+ ]
+}

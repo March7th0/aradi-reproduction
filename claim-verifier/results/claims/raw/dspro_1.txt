@@ -1,0 +1,16 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1800" truncated="false" />
+I'll read the specified file to see what it requires.
+{"claims":[
+  {"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"single active col value 2 (x bit): sum over beta=2,3,A with gamma=(3,3,3) gives 256+256+128=640/65536=2^-6.68"},
+  {"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"col value A: DDT row A equals row 2, same 640/65536 at gamma=(3,3,3)"},
+  {"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"col value C: beta=4,6,C with gamma=(4,4,4) give 256+128+256=640/65536"},
+  {"type":"maxprob","din":["00000001","00000001","00000000","00000000"],"k":7,"note":"col value 3: gamma=(1,1,1) gives beta=1:256, beta=3:256, beta=5:32, total 544/65536"},
+  {"type":"maxprob","din":["00000000","00000000","00000000","00000001"],"k":7,"note":"col value 8: gamma=(C,C,C) gives beta=8:256, beta=9:32, beta=C:256, total 544/65536"},
+  {"type":"maxprob","din":["00000001","00000000","00000000","00000000"],"k":8,"note":"col value 1: gamma=(1,1,1) gives 256+32+16=304/65536=2^-7.75"},
+  {"type":"maxprob","din":["00000000","00000000","00000001","00000000"],"k":8,"note":"col value 4: gamma=(4,4,4) gives beta=4:256, beta=6:128, total 384/65536=2^-7.42"},
+  {"type":"maxprob","din":["00000001","00000001","00000001","00000000"],"k":8,"note":"col value 7: gamma=(8,8,8) gives 128+128+64=320/65536=2^-7.68"},
+  {"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400ca1","49400ca1","00000000","00000000"],"k":7,"note":"dout=L1(gamma=(3,3,3) at cols 0,11,30); p=640/65536=2^-6.68"},
+  {"type":"exact","din":["00000000","00000000","00000001","00000001"],"dout":["00000000","00000000","49400ca1","00000000"],"k":7,"note":"dout=L1(gamma=(4,4,4) at cols 0,11,30); p=640/65536=2^-6.68"}
+]}
+</task_output>

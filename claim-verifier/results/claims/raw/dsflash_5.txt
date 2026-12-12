@@ -1,0 +1,15 @@
+<task_output status="succeeded">
+<task_output_cursor next_offset="1764" truncated="false" />
+{"claims":[
+{"type":"maxprob","din":["00000000","00000001","00000000","00000000"],"k":7,"note":"1 active col value 2: 2->3 then 3->3 at cols 0,11,30; best dout has p=640/2^16=2^-6.68."},
+{"type":"maxprob","din":["00000000","00000001","00000000","00000001"],"k":7,"note":"col value A: A->2 then 2->3 at cols 0,11,30 (also A->3 trail); p=640/2^16=2^-6.68."},
+{"type":"maxprob","din":["00000000","00000000","00000001","00000001"],"k":7,"note":"col value C: C->4, cols 0,11,30 all value 4, 4->4 each (also C->6 trail); p=640/2^16=2^-6.68."},
+{"type":"maxprob","din":["00000008","00000008","00000000","00000000"],"k":8,"note":"col 3 value 3: 3->1/5 then rows giving 4/16 per col; max 544/2^16=2^-6.91."},
+{"type":"maxprob","din":["00000000","00000000","00000000","00020000"],"k":8,"note":"col 17 value 8: 8->C then C->C at cols 9,17,28; max 544/2^16=2^-6.91."},
+{"type":"maxprob","din":["00000000","00000020","00000020","00000020"],"k":8,"note":"col 5 value E: best output D,D,D with E->4/8 steps; max 528/2^16=2^-6.96."},
+{"type":"maxprob","din":["00000000","00000200","00000200","00000000"],"k":8,"note":"col 9 value 6: 6->4 or 9, then 4->4 thrice; max 512/2^16=2^-7."},
+{"type":"maxprob","din":["00100000","00000000","00000000","00100000"],"k":8,"note":"col 20 value 9: best multipath max 432/2^16=2^-7.24."},
+{"type":"exact","din":["00000000","00000001","00000000","00000000"],"dout":["49400CA1","49400CA1","00000000","00000000"],"k":7,"note":"2->3; L0 gives w=x=0x40000801; 3->3 each at cols 0,11,30; L1 -> 0x49400CA1; p=640/2^16."},
+{"type":"exact","din":["00000000","00000000","00000001","00000001"],"dout":["00000000","00000000","49400CA1","00000000"],"k":7,"note":"C->4; L0 gives y=0x40000801; 4->4 each at cols 0,11,30; L1 -> 0x49400CA1 in y; p=640/2^16."}
+]}
+</task_output>
