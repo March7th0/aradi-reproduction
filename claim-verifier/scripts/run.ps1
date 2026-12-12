@@ -8,7 +8,7 @@
 # toolchain; any C99 compiler works if you adjust the build lines.
 #
 # Model sampling is not automated: results/claims/raw/*.txt are the raw replies
-# of the three model arms, results/claims/*.json are the same replies with the
+# of the four model arms, results/claims/*.json are the same replies with the
 # runtime envelope stripped, and results/claims/manifest.json records the
 # session that produced each one. See README.md for the sampling protocol.
 
@@ -64,5 +64,25 @@ if ($LASTEXITCODE -ne 0) { exit 1 }
 Step "aggregate"
 python "$root\tools\analyze.py"
 if ($LASTEXITCODE -ne 0) { exit 1 }
+
+Step "linear side: build"
+foreach ($t in @("exactlin", "linsample")) {
+    python -m ziglang cc @cc "$root\src\$t.c" -o "$root\src\$t.exe" -lm
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+}
+
+Step "linear side: self-test (2601 checks)"
+& "$root\src\exactlin.exe" --selftest | Select-Object -First 1
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
+Step "linear ground truth (480 single-column exact maxima, 111600 two-column bounds)"
+python "$root\tools\run_lin_baseline.py"
+if ($LASTEXITCODE -ne 0) { exit 1 }
+
+if (-not $SkipValidation) {
+    Step "empirical validation of the exact linear engine"
+    python "$root\tools\validate_linear.py"
+    if ($LASTEXITCODE -ne 0) { exit 1 }
+}
 
 Write-Host "done"

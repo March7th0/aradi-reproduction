@@ -63,3 +63,4 @@ python tools/analyze.py --exclude <arm>_<n>,<arm>_<n> --out results/summary_excl
 - 这是单任务、单提示词的观察，不是模型能力排名。
 - `tools/audit_sessions.py` 依赖采样运行时的子会话日志（本次是 MCode 的会话目录），换环境后可以跳过，`results/summary.md` 里对应列会显示 n/a。
 - 本基准只使用公开规格与自建引擎，不针对任何未授权目标。
+- 线性侧（`README.md` §9）只有精确引擎、自检、独立采样验证与「至多 2 个活跃列」的认证最优容量，**没有**做成可复用基准：没有线性声明提示词、没有线性判定器、没有四臂采样。
