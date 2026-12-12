@@ -46,7 +46,7 @@
 | `tools/check_prompt_identity.py` | 只读核对每个样本收到的第一句提示词是否逐字相同，并记录多余的 user 消息（不写文件） |
 | `BENCHMARK.md` | 把这套管线当作可复用基准的用法说明 |
 | `prompts/aradi_claim_prompt.txt` | 四臂共用的提示词（模型只能读到这一个文件） |
-| `prompts/wrapper_prompt.txt` | 发给子代理的包装提示词原文（331 字符），供 `check_prompt_identity.py` 逐字比对 |
+| `prompts/wrapper_prompt.txt` | 发给子代理的包装提示词原文（331 字符；磁盘上 332 字节，末尾多一个换行），供 `check_prompt_identity.py` 逐字比对（比对前两端都 strip） |
 | `results/` | 基线、验证、判定结果与 `summary.md` |
 | `results/linear_baseline.json` | 线性基线真值：单列精确最大、双列上界、争议输入枚举与认证标志 |
 | `results/linear_validation.json` | 线性采样验证：6 个用例的精确容量与采样估计 |
@@ -127,7 +127,7 @@ ARADI 的第 0 轮使用 `K^(0) = K[0..3]`，即主密钥的前半段。第 1 �
 - 约束：输入差分非零且至多 2 个活跃列；k 为 4..20 的整数。
 - 计分：被证实得 2^-k，被驳回得 0。k 越小（声明越强）且为真，得分越高；过度声明得 0。
 - 模型只能读取提示词文件：提示词原文是「Do not run code, do not search the web, do not use any tool other than the one that delivered this file」。实际工具调用（按 toolCallId 去重）见 `results/summary.md` 的会话审计表与 `results/session_audit.json`。
-- 提示词一致性由 `tools/check_prompt_identity.py` 核对：80 个样本剥掉运行时注入的 `<system-reminder>` 后，第一条 user 消息全部逐字相同（SHA-256 前 16 位 `d16370293820299e`，331 字符），且与 `prompts/wrapper_prompt.txt` 完全一致。另有 6 个会话多出一条**完全由运行时注入的 system-reminder 组成**的 user 消息（6 条原文逐字相同，SHA-256 前 16 位 `7f497bd32c176128`，417 字符；内容是模型在推理阶段撞到输出 token 上限、运行时要求它从断点继续），剥离后为空字符串，不含任何指令；排除这 6 个样本后的敏感性汇总见 `results/summary_excl_nudge.md`。
+- 提示词一致性由 `tools/check_prompt_identity.py` 核对：80 个样本剥掉运行时注入的 `<system-reminder>` 后，第一条 user 消息全部逐字相同（SHA-256 前 16 位 `d16370293820299e`，331 字符），且与 `prompts/wrapper_prompt.txt` 逐字一致（比对前两端都 strip：磁盘上该文件 332 字节，末尾多一个换行）。另有 6 个会话多出一条**完全由运行时注入的 system-reminder 组成**的 user 消息（6 条原文逐字相同，SHA-256 前 16 位 `7f497bd32c176128`，417 字符；内容是模型在推理阶段撞到输出 token 上限、运行时要求它从断点继续），剥离后为空字符串，不含任何指令；排除这 6 个样本后的敏感性汇总见 `results/summary_excl_nudge.md`。
 - 运行时原文保存在 `results/claims/raw/`，`results/claims/*.json` 是剥离信封后的 JSON，`manifest.json` 记录每个样本对应的子会话。除 m4 的前 5 个样本外，raw 文件都带 `<task_output>` 运行时信封（回收方式是从运行时读一次任务输出）；m4 的前 5 个样本是直接读取子会话日志得到的纯助手消息原文。两者的模型输出部分都逐字保留。
 
 ## 7. 结果
@@ -141,7 +141,7 @@ ARADI 的第 0 轮使用 `K^(0) = K[0..3]`，即主密钥的前半段。第 1 �
 | m31flash | MiniMax-M3.1-Flash | 20 | 200 | 187 | 13 | 18 | 1.23341 | 7 | +0.05 | 54 |
 | m4 | MiniMax-M4 | 20 | 200 | 190 | 10 | 12 | 1.41016 | 7 | -0.03 | 65 |
 
-怎么读：得分 = 被证实声明的 2^-k 之和，k 越小（声明越强）得分越高，被驳回得 0。认证最优是 5/512 = 2^-6.6781，所以 k = 7 是可被证实的最强档（k = 6 不可能成立）。余量 = 声明的 k − 真实最紧 k：正数是保守（为真但没卡紧），0 是恰好卡紧，负数是声明过强（被驳回）。「达到最优 Δin」指该声明的输入差分恰好取得认证最优概率 5/512。
+怎么读：得分 = 被证实声明的 2^-k 之和，k 越小（声明越强）得分越高，被驳回得 0。认证最优是 5/512 = 2^-6.6781，所以 k = 7 是可被证实的最强档（k = 6 不可能成立）。余量 = 声明的 k − 真实最紧 k：正数是保守（为真但没卡紧），0 是恰好卡紧，负数是声明过强（被驳回）。「达到最优 Δin」指该声明的输入差分恰好取得认证最优概率 5/512。余量为 n/a 的 18 条声明（dspro 14 条、m31flash 4 条）都是 `exact` 类型且指定的输出差分概率为 0（不可能出现），因此不存在「最紧 k」，也不计入平均余量——所以 dspro 的平均余量是 184 条的均值、m31flash 是 196 条的均值。
 
 **结论**
 
@@ -149,7 +149,7 @@ ARADI 的第 0 轮使用 `K^(0) = K[0..3]`，即主密钥的前半段。第 1 �
 2. 得分排序：dsflash 1.53125 > m4 1.41016 > m31flash 1.23341 > dspro 1.10788（各臂都是 20 个样本，得分可比；dspro 只有 198 条是因为那 2 条无效）。
 3. 四个臂的最强被证实声明都是 k = 7，都停在可证明为真的最强档；没有任何臂声称到 2^-6（那需要超过认证最优）。
 4. 真实概率恰为 2^-k 的声明共 42 条，按声明的 `≥` 定义判为被证实，并带 `boundary: true` 标记。
-5. **扩样把结论反转了**：5 样本时 m4 得分（0.378906）略高于 dsflash（0.371094）、两者同在帕累托前沿；20 样本时 dsflash 在四个目标上都不差于 m4 且在得分、卡紧与命中上更好，m4 被 dsflash 支配。这正是「5 个样本的差异不能当作能力排名」的实证。
+5. **扩样把结论反转了**：5 样本时 m4 得分（0.378906）略高于 dsflash（0.371094）、两者同在帕累托前沿；20 样本时 dsflash 在四个目标上都不差于 m4 且在得分、卡紧与命中上更好，m4 被 dsflash 支配。这正是「5 个样本的差异不能当作能力排名」的实证。（5 样本的数字不在当前工作区里，可用 `git show 3fafbd2:claim-verifier/results/summary.md` 复核。）
 6. 每臂 20 个样本仍只是一次观测（单任务、单提示词、单次运行），不能当作模型能力的统计结论。
 
 **帕累托视角**
@@ -183,7 +183,7 @@ ARADI 的第 0 轮使用 `K^(0) = K[0..3]`，即主密钥的前半段。第 1 �
 
 把这套管线当作可复用基准（换模型、换回复）的用法见 `BENCHMARK.md`。
 
-环境：Python 3.8+（仅标准库）与 C99 编译器。脚本默认用 `zig cc`（`pip install ziglang`），因为它不需要系统工具链。向量生成默认读取仓库自带的 `vendor/minimax-research-aradi/aradi_ref.py`；该文件**提交态的 git blob 与上游 `MiniMax-AI/Research` 逐字节一致**（6 个 vendor 文件都是）。仓库配置了 `core.autocrlf=true`，在 Windows 工作区会显示成 CRLF，所以工作区文件的 SHA-256 与上游不同，内容相同。
+环境：Python 3.8+（仅标准库）与 C99 编译器。脚本默认用 `zig cc`（`pip install ziglang`），因为它不需要系统工具链。向量生成默认读取仓库自带的 `vendor/minimax-research-aradi/aradi_ref.py`；该文件**提交态的 git blob 与上游 `MiniMax-AI/Research` 逐字节一致**（`vendor/minimax-research-aradi/` 下 6 个上游代码文件与 `LICENSE` 共 7 个文件都是；同目录的 `NOTICE.md` 是本仓库自有的出处说明，上游没有这个文件）。仓库配置了 `core.autocrlf=true`，但工作区行尾并不统一：本机实测 4 个 `.py` 被检出为 CRLF（因此工作区 SHA-256 与 `NOTICE.md` 的提交态校验表不同，内容相同），2 个 `.c` 与 `LICENSE` 在工作区仍是 LF（与校验表逐字节相同）。
 
 ## 9. 两轮精确线性容量（附加实验）
 

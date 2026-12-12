@@ -51,24 +51,36 @@ Linux / macOS 可直接用上游官方入口：`cd Research/Cryptography/ARADI/a
 
 | 阶段 | 数据复杂度 | 恢复对象 | 本次结果 | 上游声称 | 结论 |
 | --- | --- | --- | --- | --- | --- |
-| 官方测试向量 | 21 组 NSA 向量 | — | 17/17 轮密钥、16/16 中间态、密文一致 | 一致 | 复现 |
-| 5 轮 | 6 CP | 128-bit K^(5) | 25/25（100%），严格唯一解 19/25 | 100% | 复现 |
-| 5 轮 | 4 CP | 256-bit 主密钥 | 2/2（100%），0.07–0.09 s/次 | 约 16.0 s（SAT 路径） | 结果一致，求解路径不同 |
+| 官方测试向量 | 21 组官方向量（ePrint 2024/1240 Fig. 3.4 / 4.3 / 4.4） | — | Fig. 3.4：17/17 轮密钥、16/16 中间态、密文一致；Fig. 4.3 / 4.4：各 10/10 计数器块 + 解密往返；逆密钥调度 8/8 个 even_idx 精确恢复 | 一致 | 复现 |
+| 5 轮 | 6 CP | 128-bit K^(5) | 25/25（100%），严格 6-CP 唯一解 19/25，均值 6.48 CP | 100% | 复现 |
+| 5 轮 | 4 CP | 256-bit 主密钥 | 2/2（100%），0.07–0.08 s/次 | 约 16.0 s（SAT 路径） | 结果一致，求解路径不同 |
 | 6 轮 | 48 CP | 256-bit 主密钥 | 2/2（100%），0.10 s/次，数据量较 2025/1227 少 32 倍 | 约 2.4 s | 复现 |
 | 7 轮 | 3,072 CP | 256-bit 主密钥 | 2/2（100%），4.70–5.02 s/次（中位 4.86 s） | 约 3.5 s | 复现 |
-| 8 轮 | 90,112 CP | 256-bit 主密钥 | **10/10（100%）**，在线求解均值 3.318 s（单核） | 10/10，均值 5.670 s（`run_full.log`） | 复现 |
+| 8 轮 | 90,112 CP | 256-bit 主密钥 | **10/10（100%）**，在线求解均值 3.318 s（单核） | 10/10，均值 5.670 s（`run_full.log`；上游 README 写 ≈6.0 s） | 复现 |
 | 9 轮 | 2^22.32 CP | 联合 WHT 内核 + 跨 shift 主密钥闭合 | **20/20（100%）**，均值 0.54 s | 20/20，均值 0.88 s（`attack_9r_20trials.log`） | 复现（内核级，见 §5.4） |
 
-同时复现的代数层结论（`logs/01`、`logs/05`）：
+官方测试向量的 21 组由 `claim-verifier` 的自检逐条核对（`claim-verifier/src/vectors.h` 的 `ARADI_OFFICIAL_COUNT = 21`，取自上游 `aradi_ref.py`；该自检共 486 项、0 失败）；`logs/01` 核对的是 Fig. 3.4 的轮密钥 / 中间态 / 密文与 Fig. 4.3 / 4.4 的计数器块。
+
+同时复现的代数层结论（`logs/01_verify_algebra_and_audit.log`，上游入口 `verify_algebra_and_audit.py`）：
 
 - 线性层 involution 性质、L_3 正交性与 8 个 4 列正交岛：全部通过
-- 对 LATINCRYPT 2025（ePrint 2025/1443）第 6.2 节的 20-CP 盲列审计：确认最大覆盖 24/32 列，单批 20-CP 无法恢复 K^(5)
-- 6 轮 48-CP 解析证书：198 条通用方程（99 row x + 99 row z），9,900 次检查 0 违例
+- 上游脚本标注为「Bellini et al., LATINCRYPT 2025, ePrint 2025/1443 §6.2」的 5 轮盲列审计：本次运行确认最大覆盖 24/32 列，单批 20-CP 无法恢复 K^(5)
+- 6 轮 48-CP 解析证书：198 条通用方程（99 row x + 99 row z），两组各 9,900 次检查 0 违例（256-bit 主密钥与独立 640-bit 轮密钥各一组）
 - 缓解方案 L_3' 与 L_3''：把 48-CP 攻击的 annihilator 降到 96 < 128，攻击被中和
+
+高轮次代数与复杂度审计（`logs/05_verify_higher_rounds.log`，上游入口 `verify_higher_rounds.py`，单核 1.77 s，5 项全部 PASS）：
+
+- 16-bit L_3 岛超 S 盒 Psi_G 的精确 ANF 谱：最低次数 3，与密钥无关
+- 复合线性层消去掩码普查：k ≤ 5 的 1,364 个乘积中 98 个满足 dim C(M) > 0，全部退化为 I（32 维）或 L_3（8 维）
+- Z_16 移位对称性、1 轮提升恒等式与 6 轮 d = 16 立方体 (0,5,19,24) 实测：Q_5 128/128 平衡；Q_6 的满列 25 与 12 个列上的 24 个提升掩码在 16 个密钥上验证通过
+- 9 轮嵌套 WHT 剥离的秩检查：16 个移位 d = 16 立方体给出精确 GF(2) 秩 rho = 256（残差 2^0）
+- 10–12 轮渐进 list-join 与打包算术复杂度审计（脚本对照 ePrint 2025/1227）：给出 6 组 D/T/M 数值，并判定 13 轮深度 5 的最小 K = 66 使单次运行 ≥ 2^264 > 2^255（脚本原文括注 2025/1552）
+
+这些数值是上游脚本自身的审计输出；本次只确认它在本地按原样运行并自检通过，复杂度界的正确性属于上游结论，本仓库不独立证明。
 
 ## 5. 与上游声称值的差异（诚实说明）
 
-1. **5 轮 4-CP 的求解路径不同**：上游用 `pycryptosat` 做 SAT 求解（官方声称约 16.0 s）；本机未安装 pycryptosat，脚本自动改走「4 层子空间 + 256 条密钥调度方程直接验证」的等价路径，耗时 0.07–0.09 s。恢复出的 256-bit 主密钥与真值完全一致，但求解路径不同，因此不计为对 SAT 路径的复现。
+1. **5 轮 4-CP 的求解路径不同**：上游用 `pycryptosat` 做 SAT 求解（官方声称约 16.0 s）；本机未安装 pycryptosat，脚本自动改走「4 层子空间 + 256 条密钥调度方程直接验证」的等价路径，耗时 0.07–0.08 s。恢复出的 256-bit 主密钥与真值完全一致，但求解路径不同，因此不计为对 SAT 路径的复现。
 2. **8 轮与 9 轮本次已运行**：此前本机没有 C 编译器，这两项未运行；本次安装 `ziglang` 后按上游编译选项编译运行，结果如 §4。
 3. **8 轮在 Windows 上需要一行兼容头**：上游 `attack_8r_mitm.c` 顶部自带 `#define _POSIX_C_SOURCE 200809L`，并在 `alloc64()` 里先试 `posix_memalign()`、失败则回退 `malloc()`。Linux/glibc 会因此声明 `posix_memalign`；本机的 mingw-w64 libc 既不声明也不导出该符号（`lld-link: undefined symbol`）。为保持上游源码逐字节不变，`scripts/aradi_win_shim.h` 通过 `-include` 在源文件第一行之前把该调用重定向到失败分支，使代码走它自带的 `malloc` 回退。**唯一行为差异是堆块不再 64 字节对齐**；上游 artifacts/README.md 明确说明实现不含任何架构相关的 SIMD intrinsics，对齐只是性能提示。9 轮源码不使用 `posix_memalign`，按上游选项直接编译通过，无需兼容头。
 4. **9 轮是内核级验证，不是完整攻击**：上游日志自身写明「Oracle prefix: top 36 of 36 kappa bits supplied」，即外层 κ 搜索由 oracle 前缀给定、并未执行 2^36 的 κ 穷举；artifact 验证的是内层 2^16 候选的 (γ, g) 联合 WHT 内核、跨 shift γ 传播与 `KS^-1(K^(8), K^(9), 8)` 主密钥闭合。本仓库据此只声称「9 轮内层内核与主密钥闭合验证通过」，不声称完成 9 轮全密钥恢复（完整攻击的 T = 2^54.77 butterflies 本机无法运行）。
@@ -79,10 +91,11 @@ Linux / macOS 可直接用上游官方入口：`cd Research/Cryptography/ARADI/a
 ```
 logs/                              本次运行的原始输出（01–07）
 upstream-logs/                     上游 artifacts 自带参考日志（Apache-2.0，出处 MiniMax-AI/Research）
-vendor/minimax-research-aradi/     上游 Python + C99 实现与 LICENSE 的原样副本（Apache-2.0）
+vendor/minimax-research-aradi/     上游 Python + C99 实现与 LICENSE 的原样副本（Apache-2.0）+ 本仓库自有的 NOTICE.md 出处说明
 scripts/reproduce.ps1              一键复现脚本（本仓库自有，MIT）
 scripts/aradi_win_shim.h           Windows 编译兼容头（本仓库自有，MIT）
 claim-verifier/                    ARADI 差分声明可验证评测（精确引擎 + 四臂采样，本仓库自有，MIT）
+Research/                          上游仓库的稀疏克隆（`scripts/reproduce.ps1` 生成，`.gitignore` 忽略，不随仓库提交）
 ```
 
 ## 7. 合规与边界
