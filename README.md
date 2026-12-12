@@ -17,6 +17,8 @@
 
 本仓库**不含任何新攻击**，只记录一次对公开材料的独立复现与验证过程。
 
+在此之上还有一个独立子项目 `claim-verifier/`：把「模型提出的 ARADI 差分声明」变成可精确判定的二值结果，并给出 2 轮 ARADI 在「输入差分至多 2 个活跃列」范围内的认证最优差分（5/512 = 2^-6.6781）。四个模型臂在同一份提示词下共提 200 条声明，192 条被证实、8 条被驳回、0 条无法判定。详见 §8 与 `claim-verifier/README.md`。
+
 ## 2. 运行环境
 
 | 项 | 值 |
@@ -80,10 +82,20 @@ upstream-logs/                     上游 artifacts 自带参考日志（Apache-
 vendor/minimax-research-aradi/     上游 Python + C99 实现与 LICENSE 的原样副本（Apache-2.0）
 scripts/reproduce.ps1              一键复现脚本（本仓库自有，MIT）
 scripts/aradi_win_shim.h           Windows 编译兼容头（本仓库自有，MIT）
+claim-verifier/                    ARADI 差分声明可验证评测（精确引擎 + 四臂采样，本仓库自有，MIT）
 ```
 
 ## 7. 合规与边界
 
 - 全程在本地自建环境完成，只使用公开论文与官方开源 artifact；不针对任何未授权目标，不做网络扫描、探测或攻击。
 - 不主张任何攻击的新颖性或所有权；成果归属原论文与 artifact 作者。
-- 上游材料遵循其许可（MiniMax 自撰材料：Apache License 2.0，见 `vendor/minimax-research-aradi/LICENSE`）；本仓库自有内容（README、脚本、兼容头、日志说明）采用 MIT，见 `LICENSE`。
+- 上游材料遵循其许可（MiniMax 自撰材料：Apache License 2.0，见 `vendor/minimax-research-aradi/LICENSE`）；本仓库自有内容（README、脚本、兼容头、日志说明、claim-verifier）采用 MIT，见 `LICENSE`。
+
+## 8. claim-verifier（附加实验）
+
+`claim-verifier/` 回答一个与复现不同的问题：模型提出的差分概率声明，能不能被**精确判定**。
+
+- 精确引擎（不是采样）计算 2 轮 ARADI 的密钥平均差分概率；R ≤ 2 可证精确，R = 3 只是独立轮密钥模型。
+- 认证最优：单列输入差分 5/512 = 2^-6.6781，并证明它在「至多 2 个活跃列」范围内全局最优（双列自身只给出区间 [2^-6.83, 2^-6.7146]）。
+- 四个模型臂（deepseek-flash / deepseek-v4-pro / MiniMax-M3.1-Flash / MiniMax-M4）在同一份提示词下各采样 5 次、共 200 条声明，逐条判定：192 条被证实、8 条被驳回、0 条无法判定。
+- 详见 `claim-verifier/README.md` 与 `claim-verifier/results/summary.md`。

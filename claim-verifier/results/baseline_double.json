@@ -8,7 +8,8 @@
   "double_best_lower_bound": 0.0087890625,
   "double_best_lower_bound_id": "d_c00_c19_v12_v12",
   "certified_single_column_optimal_within_two_columns": true,
-  "two_column_best_exact_max": 0.0087890625,
+  "two_column_best_enumerated_max": 0.0087890625,
+  "two_column_optimum_upper_bound": 0.009521484375,
   "two_column_unresolved": [],
   "deep_enumerated": [
    {

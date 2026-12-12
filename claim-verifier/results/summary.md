@@ -5,7 +5,8 @@
 | quantity | value |
 | --- | --- |
 | best R=2 differential probability, <=2 active columns | 0.009765625 = 2^-6.6781 |
-| best two-column R=2 differential probability | 0.0087890625 = 2^-6.8301 |
+| two-column optimum, lower bound (best of the 160 fully enumerated inputs) | 0.0087890625 = 2^-6.8301 |
+| two-column optimum, upper bound (largest certified UB over the inputs not enumerated) | 0.009521484375 = 2^-6.7146 |
 | two-column differences fully enumerated | 160 contested, 0 unresolved |
 | single-column optimum certified within <=2 columns | True |
 

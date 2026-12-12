@@ -41,10 +41,16 @@ def main():
     a("| --- | --- |")
     a("| best R=2 differential probability, <=2 active columns | %.10g = 2^%.4f |"
       % (dbl["best_single_r2_exact"], math.log2(dbl["best_single_r2_exact"])))
-    a("| best two-column R=2 differential probability | %.10g = 2^%.4f |"
-      % (dbl["two_column_best_exact_max"],
-         math.log2(dbl["two_column_best_exact_max"]) if dbl["two_column_best_exact_max"] > 0
-         else float("-inf")))
+    a("| two-column optimum, lower bound (best of the %d fully enumerated inputs) "
+      "| %.10g = 2^%.4f |"
+      % (dbl["double_contested_count"], dbl["two_column_best_enumerated_max"],
+         math.log2(dbl["two_column_best_enumerated_max"])
+         if dbl["two_column_best_enumerated_max"] > 0 else float("-inf")))
+    a("| two-column optimum, upper bound (largest certified UB over the inputs "
+      "not enumerated) | %.10g = 2^%.4f |"
+      % (dbl["two_column_optimum_upper_bound"],
+         math.log2(dbl["two_column_optimum_upper_bound"])
+         if dbl["two_column_optimum_upper_bound"] > 0 else float("-inf")))
     a("| two-column differences fully enumerated | %d contested, %d unresolved |"
       % (dbl["double_contested_count"], len(dbl["two_column_unresolved"])))
     a("| single-column optimum certified within <=2 columns | %s |"

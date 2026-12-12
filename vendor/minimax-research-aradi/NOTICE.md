@@ -16,8 +16,14 @@ Apache License 2.0 允许再分发，条件是保留许可声明、版权声明�
 
 | 文件 | 字节 | SHA-256 前缀 |
 | --- | --- | --- |
+| `aradi_ref.py` | 17,826 | `68DABFB62F781D10` |
+| `attack_5r_lowdata.py` | 39,859 | `97B5AF306F00C179` |
+| `attack_6r_48cp.py` | 18,479 | `DE6758FCB28821BA` |
+| `attack_7r_fht.py` | 15,735 | `DF0E7487EC7B531F` |
 | `attack_8r_mitm.c` | 33,262 | `60EDB5CE5E149DAA` |
 | `attack_9r_nested_fht.c` | 28,477 | `8A1C07E2056440C2` |
+
+SHA-256 按**提交态**内容（LF 行尾）计算。Windows 工作区因 `core.autocrlf=true` 会显示成 CRLF，字节数与哈希因此不同，内容一致。
 
 这两个 C99 文件在 Windows 工具链上编译 8 轮时需要 `scripts/aradi_win_shim.h`（本仓库自有，MIT）；
 该头文件通过 `-include` 在源文件第一行之前注入，**不修改上游源码本身**。详见仓库 README §5.3。

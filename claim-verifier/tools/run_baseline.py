@@ -136,6 +136,15 @@ def main():
             r["best_dout_max"] = d["best_dout"]
             r["states_max"] = d["states"]
 
+    # The two-column optimum is only bracketed, not pinned down: the contested
+    # inputs are solved exactly, every other input is bounded above only. So the
+    # bracket is [best enumerated exact value, max UB over the inputs not enumerated].
+    two_col_enum_max = max((r["p_lower_max"] for r in deep
+                            if r.get("exact_max") == 1), default=0.0)
+    two_col_opt_ub = max(two_col_enum_max,
+                         max((r["p_upper"] for r in double
+                              if r["p_upper"] < best_single), default=0.0))
+
     summary = {
         "single_count": len([r for r in single if r["rounds"] == 2]),
         "double_count": len(double),
@@ -147,8 +156,8 @@ def main():
         "certified_single_column_optimal_within_two_columns":
             bool(all(r.get("exact_max") == 1 and r["p_lower_max"] < best_single
                      for r in deep)),
-        "two_column_best_exact_max": max((r["p_lower_max"] for r in deep
-                                          if r.get("exact_max") == 1), default=0.0),
+        "two_column_best_enumerated_max": two_col_enum_max,
+        "two_column_optimum_upper_bound": two_col_opt_ub,
         "two_column_unresolved": [r["id"] for r in deep if r.get("exact_max") != 1],
         "deep_enumerated": [
             {"id": r["id"], "p_lower_cand": r.get("p_lower"),
@@ -187,8 +196,10 @@ def main():
           % (best_double_lower, " at " + best_double_rec["id"] if best_double_rec else ""))
     print("  certified: single-column optimal within <=2 columns: %s"
           % summary["certified_single_column_optimal_within_two_columns"])
-    print("  best two-column exact max        = %.10g"
-          % summary["two_column_best_exact_max"])
+    print("  best two-column enumerated exact = %.10g"
+          % summary["two_column_best_enumerated_max"])
+    print("  two-column optimum upper bound   = %.10g"
+          % summary["two_column_optimum_upper_bound"])
     print("  unresolved two-column differences: %d"
           % len(summary["two_column_unresolved"]))
     for r in summary["deep_enumerated"][:5]:
