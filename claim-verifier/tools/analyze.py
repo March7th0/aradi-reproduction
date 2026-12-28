@@ -20,6 +20,62 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 RESULTS = os.path.join(ROOT, "results")
 
 
+def parse_words(ws):
+    return tuple(int(w, 16) for w in ws)
+
+
+def rot16_halves(w, t):
+    """Simultaneous 16-bit cyclic left shift of both halves (ARADI Z_16 symmetry)."""
+    t &= 15
+    if t == 0:
+        return w & 0xFFFFFFFF
+    u = (w >> 16) & 0xFFFF
+    l = w & 0xFFFF
+    ru = ((u << t) | (u >> (16 - t))) & 0xFFFF
+    rl = ((l << t) | (l >> (16 - t))) & 0xFFFF
+    return (ru << 16) | rl
+
+
+def shift_state(st, t):
+    return tuple(rot16_halves(w, t) for w in st)
+
+
+def canon_z16_din(st):
+    return min(shift_state(st, t) for t in range(16))
+
+
+def canon_z16_pair(st1, st2):
+    return min((shift_state(st1, t), shift_state(st2, t)) for t in range(16))
+
+
+def active_col_list(st):
+    cols = []
+    for c in range(32):
+        v = (((st[0] >> c) & 1) | (((st[1] >> c) & 1) << 1) |
+             (((st[2] >> c) & 1) << 2) | (((st[3] >> c) & 1) << 3))
+        if v:
+            cols.append((c, v))
+    return cols
+
+
+def claim_orbit_key(x):
+    din = parse_words(x["din"])
+    if x["type"] == "maxprob":
+        return ("maxprob", canon_z16_din(din))
+    return ("exact", canon_z16_pair(din, parse_words(x["dout"])))
+
+
+def claim_val_equiv_key(x):
+    """Coarser equivalence: collapses all 32 single-column shifts of the same 4-bit
+    value for maxprob (identical 2-round maxprob across both 16-bit halves), while
+    keeping exact Z_16 shift-orbit deduplication for 2-column and exact claims."""
+    din = parse_words(x["din"])
+    cols = active_col_list(din)
+    if x["type"] == "maxprob" and len(cols) == 1:
+        return ("maxprob_1col_val", cols[0][1])
+    return claim_orbit_key(x)
+
+
 def load(name):
     with open(os.path.join(RESULTS, name), encoding="utf-8") as fh:
         return json.load(fh)
@@ -185,6 +241,146 @@ def main():
         a("| %s | %.6g | %d | %d | %d | %s |"
           % (arm, stats[arm]["score"], stats[arm]["refuted"], stats[arm]["tight"],
              stats[arm]["hits"], ", ".join(dom_by) if dom_by else "none (on the frontier)"))
+    a("")
+
+    # Sanity-check Z_16 symmetry invariance on the verified dataset itself.
+    orb_prob_check = {}
+    for x in verdicts:
+        k_orb = claim_orbit_key(x)
+        p_val = x.get("p_lower") if x["type"] == "maxprob" else x.get("p")
+        if p_val is not None:
+            if k_orb in orb_prob_check:
+                assert abs(orb_prob_check[k_orb] - p_val) < 1e-15, (
+                    "Z_16 invariance check failed for %r: %r vs %r"
+                    % (k_orb, orb_prob_check[k_orb], p_val))
+            else:
+                orb_prob_check[k_orb] = p_val
+
+    diag = {}
+    for arm in arms:
+        rows = [x for x in verdicts if x["arm"] == arm]
+        arm_samples = sorted({x["sample"] for x in rows})
+        z16_unique_sum = 0
+        z16_dups = 0
+        z16_score = 0.0
+        val_unique_sum = 0
+        val_score = 0.0
+        for s in arm_samples:
+            srows = [x for x in rows if x["sample"] == s]
+            seen_z16 = {}
+            seen_val = {}
+            for x in srows:
+                kz = claim_orbit_key(x)
+                if kz in seen_z16:
+                    z16_dups += 1
+                    if x["score"] > seen_z16[kz]:
+                        seen_z16[kz] = x["score"]
+                else:
+                    seen_z16[kz] = x["score"]
+                kv = claim_val_equiv_key(x)
+                if kv not in seen_val or x["score"] > seen_val[kv]:
+                    seen_val[kv] = x["score"]
+            z16_unique_sum += len(seen_z16)
+            z16_score += sum(seen_z16.values())
+            val_unique_sum += len(seen_val)
+            val_score += sum(seen_val.values())
+
+        arm_orbs_all = set()
+        arm_orbs_sup = set()
+        two_col_all = 0
+        two_col_sup = 0
+        two_col_orbs = set()
+        mp_all = mp_sup = ex_all = ex_sup = ex_p0 = 0
+        for x in rows:
+            din = parse_words(x["din"])
+            cols = active_col_list(din)
+            kz = claim_orbit_key(x)
+            arm_orbs_all.add(kz)
+            if x["verdict"] == "SUPPORTED":
+                arm_orbs_sup.add(kz)
+            if len(cols) == 2:
+                two_col_all += 1
+                two_col_orbs.add(kz)
+                if x["verdict"] == "SUPPORTED":
+                    two_col_sup += 1
+            if x["type"] == "maxprob":
+                mp_all += 1
+                if x["verdict"] == "SUPPORTED":
+                    mp_sup += 1
+            else:
+                ex_all += 1
+                if x["verdict"] == "SUPPORTED":
+                    ex_sup += 1
+                elif x.get("p") == 0:
+                    ex_p0 += 1
+
+        diag[arm] = {
+            "raw_score": stats[arm]["score"],
+            "z16_score": z16_score,
+            "z16_dups": z16_dups,
+            "z16_unique_sum": z16_unique_sum,
+            "val_score": val_score,
+            "val_unique_sum": val_unique_sum,
+            "arm_orbs_all": len(arm_orbs_all),
+            "arm_orbs_sup": len(arm_orbs_sup),
+            "two_col_all": two_col_all,
+            "two_col_sup": two_col_sup,
+            "two_col_orbs": len(two_col_orbs),
+            "mp_all": mp_all,
+            "mp_sup": mp_sup,
+            "ex_all": ex_all,
+            "ex_sup": ex_sup,
+            "ex_p0": ex_p0,
+            "refuted": stats[arm]["refuted"],
+        }
+
+    def diag_dominates(p, q):
+        better = (diag[p]["z16_score"] >= diag[q]["z16_score"]
+                  and diag[p]["refuted"] <= diag[q]["refuted"]
+                  and diag[p]["arm_orbs_sup"] >= diag[q]["arm_orbs_sup"]
+                  and diag[p]["two_col_sup"] >= diag[q]["two_col_sup"])
+        strict = (diag[p]["z16_score"] > diag[q]["z16_score"]
+                  or diag[p]["refuted"] < diag[q]["refuted"]
+                  or diag[p]["arm_orbs_sup"] > diag[q]["arm_orbs_sup"]
+                  or diag[p]["two_col_sup"] > diag[q]["two_col_sup"])
+        return better and strict
+
+    a("## Post-hoc diagnostic: Z_16 shift-orbit deduplication & claim anatomy")
+    a("")
+    a("Because ARADI's linear layer L_j commutes with simultaneous 16-bit cyclic shifts of the "
+      "upper and lower half-words (a Z_16 symmetry verified with 0 discrepancy across all %d "
+      "claims here), shifting one single-column difference to another column yields an "
+      "identical differential probability without new reasoning. The v1 protocol only capped "
+      "exact `din` reuse (<=2) and did not deduplicate Z_16 shift orbits. The diagnostic table "
+      "below re-evaluates the exact same stored verdicts without altering the raw v1 records:"
+      % len(verdicts))
+    a("")
+    a("- **Z_16-dedup score**: within each sample, claims in the same Z_16 shift orbit count "
+      "once (keeping the highest supported score in that orbit).")
+    a("- **1-col value-equiv score**: further collapses single-column `maxprob` claims that "
+      "share the same 4-bit column value across all 32 columns (identical 2-round maxprob).")
+    a("")
+    a("| arm | raw score | Z_16-dedup score | within-sample Z_16 dups | 1-col value-equiv score "
+      "| arm-wide Z_16 orbits (sup) | 2-col claims (sup) | maxprob sup | exact sup (p=0 ref) |")
+    a("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for arm in arms:
+        d = diag[arm]
+        a("| %s | %.6g | %.6g | %d | %.6g | %d (%d) | %d (%d) | %d/%d | %d/%d (%d) |"
+          % (arm, d["raw_score"], d["z16_score"], d["z16_dups"], d["val_score"],
+             d["arm_orbs_all"], d["arm_orbs_sup"], d["two_col_all"], d["two_col_sup"],
+             d["mp_sup"], d["mp_all"], d["ex_sup"], d["ex_all"], d["ex_p0"]))
+    a("")
+    a("Post-hoc Pareto view with shift-deduplicated objectives (Z_16-dedup score higher, "
+      "refuted lower, arm-wide supported Z_16 orbits higher, supported 2-col claims higher):")
+    a("")
+    a("| arm | Z_16-dedup score | refuted | arm-wide sup Z_16 orbits | sup 2-col claims | dominated by |")
+    a("| --- | --- | --- | --- | --- | --- |")
+    for arm in arms:
+        d = diag[arm]
+        dom_by = [other for other in arms if other != arm and diag_dominates(other, arm)]
+        a("| %s | %.6g | %d | %d | %d | %s |"
+          % (arm, d["z16_score"], d["refuted"], d["arm_orbs_sup"], d["two_col_sup"],
+             ", ".join(dom_by) if dom_by else "none (on the frontier)"))
     a("")
 
     proto_path = os.path.join(RESULTS, "protocol_check.json")

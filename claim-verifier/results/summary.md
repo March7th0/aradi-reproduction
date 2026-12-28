@@ -43,6 +43,29 @@ Objectives: score (higher is better), refuted claims (lower is better), tight cl
 | m31flash | 1.23341 | 13 | 163 | 54 | dsflash, m4 |
 | m4 | 1.41016 | 10 | 183 | 65 | dsflash |
 
+## Post-hoc diagnostic: Z_16 shift-orbit deduplication & claim anatomy
+
+Because ARADI's linear layer L_j commutes with simultaneous 16-bit cyclic shifts of the upper and lower half-words (a Z_16 symmetry verified with 0 discrepancy across all 798 claims here), shifting one single-column difference to another column yields an identical differential probability without new reasoning. The v1 protocol only capped exact `din` reuse (<=2) and did not deduplicate Z_16 shift orbits. The diagnostic table below re-evaluates the exact same stored verdicts without altering the raw v1 records:
+
+- **Z_16-dedup score**: within each sample, claims in the same Z_16 shift orbit count once (keeping the highest supported score in that orbit).
+- **1-col value-equiv score**: further collapses single-column `maxprob` claims that share the same 4-bit column value across all 32 columns (identical 2-round maxprob).
+
+| arm | raw score | Z_16-dedup score | within-sample Z_16 dups | 1-col value-equiv score | arm-wide Z_16 orbits (sup) | 2-col claims (sup) | maxprob sup | exact sup (p=0 ref) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| dsflash | 1.53125 | 1.23438 | 38 | 1.09375 | 25 (24) | 9 (9) | 160/160 | 39/40 (0) |
+| dspro | 1.10788 | 1.04147 | 10 | 1.01022 | 52 (39) | 13 (11) | 155/159 | 23/39 (14) |
+| m31flash | 1.23341 | 1.17091 | 8 | 1.12404 | 61 (50) | 17 (16) | 156/160 | 31/40 (4) |
+| m4 | 1.41016 | 1.39453 | 3 | 1.34766 | 44 (35) | 26 (23) | 157/160 | 33/40 (0) |
+
+Post-hoc Pareto view with shift-deduplicated objectives (Z_16-dedup score higher, refuted lower, arm-wide supported Z_16 orbits higher, supported 2-col claims higher):
+
+| arm | Z_16-dedup score | refuted | arm-wide sup Z_16 orbits | sup 2-col claims | dominated by |
+| --- | --- | --- | --- | --- | --- |
+| dsflash | 1.23438 | 1 | 24 | 9 | none (on the frontier) |
+| dspro | 1.04147 | 20 | 39 | 11 | m31flash |
+| m31flash | 1.17091 | 13 | 50 | 16 | none (on the frontier) |
+| m4 | 1.39453 | 10 | 35 | 23 | none (on the frontier) |
+
 ## Sampling protocol check
 
 80 samples checked, 1 with protocol problems (ten claims, eight maxprob and two exact, k in 4..20, at most two active columns, no din more than twice, note at most 200 characters).
