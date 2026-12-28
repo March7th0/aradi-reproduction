@@ -26,11 +26,13 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 RESULTS = os.path.join(ROOT, "results")
-SESSIONS = os.environ.get("MCODE_SESSIONS", r"F:\Program Files\.minimax\v2\sessions")
+SESSIONS = os.environ.get("MCODE_SESSIONS", "")
 REMINDER = re.compile(r"<system-reminder>.*?</system-reminder>", re.S)
 
 
 def session_log(session_id):
+    if not SESSIONS:
+        return None
     b64 = base64.b64encode(session_id.encode()).decode()
     for cand in (b64, b64.rstrip("="), b64.replace("=", "_"), b64.replace("=", "-")):
         hits = glob.glob(os.path.join(SESSIONS, "*", "*", "*", "*session_%s*" % cand,

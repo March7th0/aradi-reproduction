@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile and run claim-verifier C99 self-tests (3,130 checks)
+        working-directory: claim-verifier
+        run: |
+          gcc -std=c99 -O3 -Wall -Wextra src/selftest.c -o /tmp/selftest -lm
+          gcc -std=c99 -O3 -Wall -Wextra src/exactdiff.c -o /tmp/exactdiff -lm
+          gcc -std=c99 -O3 -Wall -Wextra src/exactlin.c -o /tmp/exactlin -lm
+          /tmp/selftest
+          /tmp/exactdiff --selftest
+          /tmp/exactlin --selftest
+      - name: Run protocol check and Z_16 diagnostic aggregation
+        working-directory: claim-verifier
+        run: |
+          python3 tools/check_protocol.py
+          python3 tools/analyze.py --out /tmp/summary.md
+          diff -u results/summary.md /tmp/summary.md
