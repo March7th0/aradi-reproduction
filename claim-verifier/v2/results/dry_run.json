@@ -1,0 +1,87 @@
+{
+ "mode": "dry-run",
+ "ok": true,
+ "checks": [
+  {
+   "name": "engines present",
+   "ok": true,
+   "detail": "built=none"
+  },
+  {
+   "name": "exactdiff selftest",
+   "ok": true,
+   "detail": "exactdiff selftest: 43 checks, 0 failures"
+  },
+  {
+   "name": "exactlin selftest",
+   "ok": true,
+   "detail": "exactlin selftest: 2601 checks, 0 failures"
+  },
+  {
+   "name": "dsflash_11 0xC shifts -> 1 canonical",
+   "ok": true,
+   "detail": "canonicals=1 rep=['00000000000000000000000100000001']"
+  },
+  {
+   "name": "canonical is shift/swap invariant",
+   "ok": true,
+   "detail": "16 rotations x 8 dins"
+  },
+  {
+   "name": "diff valid vector p == 5/512",
+   "ok": true,
+   "detail": "p=0.009765625 expected=0.009765625"
+  },
+  {
+   "name": "diff impossible dout -> p == 0",
+   "ok": true,
+   "detail": "p=0"
+  },
+  {
+   "name": "diff max single column exact",
+   "ok": true,
+   "detail": "p_lower=0.009765625 exact=1"
+  },
+  {
+   "name": "diff 2-column baseline cross-check",
+   "ok": true,
+   "detail": "p_lower=0.005859375 expected=0.005859375"
+  },
+  {
+   "name": "lin valid vector capacity == baseline",
+   "ok": true,
+   "detail": "cap=0.009765625 expected=0.009765625"
+  },
+  {
+   "name": "lin zero output mask -> capacity 0",
+   "ok": true,
+   "detail": "cap=0"
+  },
+  {
+   "name": "prompt diff_2col has no precomputed table",
+   "ok": true,
+   "detail": "len=3246"
+  },
+  {
+   "name": "prompt lin_2col has no precomputed table",
+   "ok": true,
+   "detail": "len=3272"
+  },
+  {
+   "name": "float k decides both ways",
+   "ok": true,
+   "detail": "k=6.7 supported, k=6.6 refuted"
+  },
+  {
+   "name": "duplicate orbit scores 0 and 1-col rejected",
+   "ok": true,
+   "detail": "dup=1 invalid=1"
+  },
+  {
+   "name": "supported 2-column claim scores 2^-k",
+   "ok": true,
+   "detail": "verdict=SUPPORTED score=0.00017263349150062197"
+  }
+ ],
+ "generated_at": "2027-01-01T03:14:41"
+}

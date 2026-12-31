@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 *.exe
 *.pdb
+claim-verifier/v2/results/raw/
+claim-verifier/src/exactdiff
+claim-verifier/src/exactlin

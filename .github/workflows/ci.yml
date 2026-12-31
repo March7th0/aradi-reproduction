@@ -6,9 +6,13 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,14 +22,19 @@ jobs:
         working-directory: claim-verifier
         run: |
           gcc -std=c99 -O3 -Wall -Wextra src/selftest.c -o /tmp/selftest -lm
-          gcc -std=c99 -O3 -Wall -Wextra src/exactdiff.c -o /tmp/exactdiff -lm
-          gcc -std=c99 -O3 -Wall -Wextra src/exactlin.c -o /tmp/exactlin -lm
+          gcc -std=c99 -O3 -Wall -Wextra src/exactdiff.c -o src/exactdiff -lm
+          gcc -std=c99 -O3 -Wall -Wextra src/exactlin.c -o src/exactlin -lm
           /tmp/selftest
-          /tmp/exactdiff --selftest
-          /tmp/exactlin --selftest
+          ./src/exactdiff --selftest
+          ./src/exactlin --selftest
       - name: Run protocol check and Z_16 diagnostic aggregation
         working-directory: claim-verifier
         run: |
           python3 tools/check_protocol.py
           python3 tools/analyze.py --out /tmp/summary.md
           diff -u results/summary.md /tmp/summary.md
+      - name: Run claim-verifier v2.0 unit tests and result verifier
+        working-directory: claim-verifier
+        run: |
+          python3 v2/test_v2.py
+          python3 v2/verify_v2.py --expected-errors 1 v2/results/v2_results.json
