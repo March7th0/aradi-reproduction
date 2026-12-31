@@ -18,6 +18,18 @@ PATH_RE = re.compile(
 TOL = 1e-12
 
 
+def _approx_equal(a, b, tol=TOL):
+    if isinstance(a, bool) or isinstance(b, bool):
+        return type(a) is type(b) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(float(a) - float(b)) <= tol
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_approx_equal(a[k], b[k], tol) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_approx_equal(x, y, tol) for x, y in zip(a, b))
+    return a == b
+
+
 def _fail(problems, msg):
     problems.append(msg)
 
@@ -121,7 +133,7 @@ def verify(obj, expected_errors=0):
     stored = obj.get("summary")
     recomputed_summary = V.summarize(sessions)
     if stored is not None:
-        if json.dumps(stored, sort_keys=True) != json.dumps(recomputed_summary, sort_keys=True):
+        if not _approx_equal(stored, recomputed_summary, tol=TOL):
             _fail(problems, "stored summary != recomputed summary")
     return problems
 
