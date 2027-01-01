@@ -34,7 +34,7 @@ def _fail(problems, msg):
     problems.append(msg)
 
 
-def verify(obj, expected_errors=0):
+def verify(obj, expected_errors=0, recompute_engines=False):
     problems = []
     if obj.get("schema") != "claim-verifier-v2/1":
         _fail(problems, "bad schema %r" % obj.get("schema"))
@@ -70,8 +70,8 @@ def verify(obj, expected_errors=0):
         if s.get("ok"):
             if not s.get("actual_model") or s.get("actual_model") != s.get("model"):
                 _fail(problems, "%s: actual_model %r != model %r" % (sid, s.get("actual_model"), s.get("model")))
-            if s.get("turn_models") and s.get("turn_actual_models") != s.get("turn_models"):
-                _fail(problems, "%s: turn_actual_models != turn_models" % sid)
+            if not s.get("turn_models") or s.get("turn_actual_models") != s.get("turn_models"):
+                _fail(problems, "%s: missing or mismatched turn_models/turn_actual_models" % sid)
         else:
             if (s.get("summary") or {}).get("score", 0.0) != 0.0:
                 _fail(problems, "%s: failed session must score 0.0" % sid)
@@ -90,6 +90,81 @@ def verify(obj, expected_errors=0):
             _fail(problems, "%s: token_input/token_output must both be present or absent" % sid)
         # per-session invariants
         claims = s.get("claims") or []
+        if s.get("ok") and recompute_engines:
+            rescore_in = []
+            for c in claims:
+                item = {
+                    "k": c.get("k"),
+                    "raw": c.get("raw", {}),
+                    "valid": False,
+                    "canonical": None,
+                    "active_cols": None,
+                }
+                if c.get("valid"):
+                    try:
+                        if s["track"] == "diff_2col":
+                            a = V.parse_u128(c.get("din"))
+                            b = V.parse_u128(c.get("dout"))
+                            cols = V.active_columns(a)
+                            if (
+                                cols == 2
+                                and V.active_columns(b) > 0
+                                and c.get("k") is not None
+                                and V.K_DIFF[0] <= float(c["k"]) <= V.K_DIFF[1]
+                            ):
+                                item.update({
+                                    "din": a,
+                                    "dout": b,
+                                    "k": float(c["k"]),
+                                    "canonical": V.canonical_z16_u128(a),
+                                    "active_cols": cols,
+                                    "valid": True,
+                                })
+                        else:
+                            a = V.parse_u128(c.get("min"))
+                            b = V.parse_u128(c.get("mout"))
+                            cols = V.active_columns(a)
+                            if (
+                                1 <= cols <= 2
+                                and V.active_columns(b) > 0
+                                and c.get("k") is not None
+                                and V.K_LIN[0] <= float(c["k"]) <= V.K_LIN[1]
+                            ):
+                                item.update({
+                                    "min": a,
+                                    "mout": b,
+                                    "k": float(c["k"]),
+                                    "canonical": V.canonical_z16_u128(a),
+                                    "active_cols": cols,
+                                    "valid": True,
+                                })
+                    except Exception:
+                        item["valid"] = False
+                rescore_in.append(item)
+            V.score_session(s["track"], rescore_in)
+            for idx, (orig, re_) in enumerate(zip(claims, rescore_in)):
+                if bool(orig.get("valid")) != bool(re_.get("valid")):
+                    _fail(problems, "%s[%d]: valid %r != recomputed %r"
+                          % (sid, idx, orig.get("valid"), re_.get("valid")))
+                if orig.get("verdict") != re_.get("verdict"):
+                    _fail(problems, "%s[%d]: verdict %r != recomputed %r"
+                          % (sid, idx, orig.get("verdict"), re_.get("verdict")))
+                if bool(orig.get("duplicate_orbit")) != bool(re_.get("duplicate_orbit")):
+                    _fail(problems, "%s[%d]: duplicate_orbit %r != recomputed %r"
+                          % (sid, idx, orig.get("duplicate_orbit"), re_.get("duplicate_orbit")))
+                if orig.get("active_cols") != re_.get("active_cols"):
+                    _fail(problems, "%s[%d]: active_cols %r != recomputed %r"
+                          % (sid, idx, orig.get("active_cols"), re_.get("active_cols")))
+                if orig.get("canonical") != re_.get("canonical"):
+                    _fail(problems, "%s[%d]: canonical %r != recomputed %r"
+                          % (sid, idx, orig.get("canonical"), re_.get("canonical")))
+                if orig.get("p_exact") is not None or re_.get("p_exact") is not None:
+                    if not _approx_equal(orig.get("p_exact"), re_.get("p_exact"), tol=1e-12):
+                        _fail(problems, "%s[%d]: p_exact %r != recomputed %r"
+                              % (sid, idx, orig.get("p_exact"), re_.get("p_exact")))
+                if not _approx_equal(orig.get("score", 0.0), re_.get("score", 0.0), tol=1e-12):
+                    _fail(problems, "%s[%d]: score %r != recomputed %r"
+                          % (sid, idx, orig.get("score"), re_.get("score")))
         if s.get("ok"):
             if len(claims) != V.CLAIMS_PER_SESSION:
                 _fail(problems, "%s: %d claims, expected %d" % (sid, len(claims), V.CLAIMS_PER_SESSION))
@@ -141,6 +216,10 @@ def verify(obj, expected_errors=0):
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     expected_errors = 0
+    recompute_engines = False
+    if "--recompute-engines" in args:
+        recompute_engines = True
+        args.remove("--recompute-engines")
     if "--expected-errors" in args:
         idx = args.index("--expected-errors")
         expected_errors = int(args[idx + 1])
@@ -148,11 +227,11 @@ def main(argv=None):
     path = (args or [os.path.join(V.RESULTS_DIR, "v2_results.json")])[0]
     with open(path, encoding="utf-8") as fh:
         obj = json.load(fh)
-    problems = verify(obj, expected_errors=expected_errors)
+    problems = verify(obj, expected_errors=expected_errors, recompute_engines=recompute_engines)
     for p in problems:
         print("FAIL %s" % V.redact(p))
-    print("verify_v2: %d problem(s) in %s (expected_errors=%d)"
-          % (len(problems), os.path.basename(path), expected_errors))
+    print("verify_v2: %d problem(s) in %s (expected_errors=%d, recompute_engines=%s)"
+          % (len(problems), os.path.basename(path), expected_errors, recompute_engines))
     return 1 if problems else 0
 
 
