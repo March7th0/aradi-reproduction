@@ -6,6 +6,17 @@
 
 > Independent reproduction of the publicly released ARADI cryptanalysis artifacts. Everything runs locally, on public materials only. No new attack is claimed here.
 
+- **🌐 在线交互报告（GitHub Pages）**：[https://march7th0.github.io/aradi-reproduction/](https://march7th0.github.io/aradi-reproduction/)（含 v2.0 独立审计与重算结果）
+
+## 30 秒看懂：它是什么、不是什么、有什么用
+
+- **它是什么**：
+  **两部分合在一起**：① 对 MiniMax 官方开源的 **ARADI 密码分析代码**（NSA 2024 年发布的轻量级分组密码）做了一次完整本地复现（5–8 轮密钥恢复全部跑通，9 轮内核验证通过）；② 在 `claim-verifier/` 里造了一个用 C99 写的**精确数学裁判**，专门批改大模型自己提出的密码分析猜想，看它是真算对了还是在瞎编。
+- **它不是什么**：
+  它**不是**新的密码学攻击论文（零新攻击声明），也不是用于破解现实系统的工具。
+- **它有什么用**：
+  把“AI 懂不懂密码分析”变成可以精确打对错的客观实验，并在 GitHub Actions 里直接编译运行 C99 精确引擎复核全部声明，防止 AI 汇报里掺水或虚报数字。
+
 ## 1. 被复现的对象
 
 | 项 | 内容 |
